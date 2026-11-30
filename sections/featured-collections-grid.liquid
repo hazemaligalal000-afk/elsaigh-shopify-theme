@@ -1,96 +1,40 @@
-<div class="shopify-section index-section" id="shopify-section-template--28528413671738__featured_collections_9fd8wn">
-<style data-shopify="">
+<div class="shopify-section index-section"><style data-shopify="">
+#shopify-section-{{ section.id }} .collection-item:after,
+#shopify-section-{{ section.id }} .collection-item:hover:after { opacity: 0 !important; }
 @media only screen and (max-width: 768px) {
-  #shopify-section-template--28528413671738__featured_collections_9fd8wn .jw-mobile-carousel {
-    display: flex; flex-wrap: nowrap; overflow-x: auto;
-    -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
-    gap: 12px; margin: 0 !important; padding: 0 0 12px !important;
-    scrollbar-width: none;
-  }
-  #shopify-section-template--28528413671738__featured_collections_9fd8wn .jw-mobile-carousel::-webkit-scrollbar { display: none; }
-  #shopify-section-template--28528413671738__featured_collections_9fd8wn .jw-mobile-carousel > .grid__item {
-    flex: 0 0 62%; width: 62%; max-width: 62%;
-    margin: 0 !important; padding: 0 !important;
-    scroll-snap-align: start;
-  }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; gap: 12px; margin: 0 !important; padding: 0 0 12px !important; scrollbar-width: none; }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel > .grid__item { flex: 0 0 62%; width: 62%; max-width: 62%; margin: 0 !important; padding: 0 !important; scroll-snap-align: start; }
 }
 </style>
 <div class="page-width"><div class="section-header">
-<h2 class="section-header__title h2">SHOP BY PRICE</h2>
-</div><div class="grid grid--uniform grid--no-gutters jw-mobile-carousel"><div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/price-under-5000"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--collection_NTtA4q {
-            object-position: center center;
-          }
-        </style>
+<h2 class="section-header__title h2">{{ section.settings.title | escape }}</h2>
+</div><div class="grid grid--uniform grid--no-gutters jw-mobile-carousel">
+{%- assign tile_handles = section.settings.handles | split: ',' -%}
+{%- assign tile_labels = section.settings.labels | split: ',' -%}
+{%- assign tile_links = section.settings.links | split: ',' -%}
+{%- for raw_handle in tile_handles -%}
+{%- assign tile_handle = raw_handle | strip -%}
+{%- assign tile_collection = collections[tile_handle] -%}
+{%- assign tile_image = tile_collection.image -%}
+{%- assign pick = section.settings.image_index | plus: 0 -%}
+{%- if tile_image == blank -%}{%- assign tile_image = tile_collection.products[pick].featured_image | default: tile_collection.products.first.featured_image -%}{%- endif -%}
+{%- assign tile_label = tile_labels[forloop.index0] | strip | default: tile_collection.title -%}
+{%- assign tile_link = tile_links[forloop.index0] | strip | default: tile_collection.url -%}
+<div class="grid__item small--one-half {{ section.settings.column_class }}">
+<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="{{ tile_link }}"><div class="collection-image collection-image--square image-wrap">
 <image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Under EGP 5,000" class="collection-image--collection_NTtA4q image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ 'IMG_6907.jpg' | asset_url }}" srcset="{{ 'IMG_6907.jpg' | asset_url }} 360w, {{ 'IMG_6907.jpg' | asset_url }} 540w, {{ 'IMG_6907.jpg' | asset_url }} 720w, {{ 'IMG_6907.jpg' | asset_url }} 900w, {{ 'IMG_6907.jpg' | asset_url }} 1080w" width="1080"/>
+{%- if tile_image != blank -%}{{ tile_image | image_url: width: 1080 | image_tag: class: 'image-element', loading: 'lazy', sizes: '(min-width: 769px) 33vw, 50vw', widths: '360, 540, 720, 1080', alt: tile_label }}{%- endif -%}
 </image-element>
 </div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Under EGP 5,000
-      </span>
+<span>{{ tile_label | escape }}</span>
 </span>
 </a>
 </div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/price-5000-10000"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--collection_bAdkdX {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="EGP 5,000 – 10,000" class="collection-image--collection_bAdkdX image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ 'IMG_6908_6d658043-ff55-4ed4-a4a8-d1945827e3d0.jpg' | asset_url }}" srcset="{{ 'IMG_6908_6d658043-ff55-4ed4-a4a8-d1945827e3d0.jpg' | asset_url }} 360w, {{ 'IMG_6908_6d658043-ff55-4ed4-a4a8-d1945827e3d0.jpg' | asset_url }} 540w, {{ 'IMG_6908_6d658043-ff55-4ed4-a4a8-d1945827e3d0.jpg' | asset_url }} 720w, {{ 'IMG_6908_6d658043-ff55-4ed4-a4a8-d1945827e3d0.jpg' | asset_url }} 900w, {{ 'IMG_6908_6d658043-ff55-4ed4-a4a8-d1945827e3d0.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        EGP 5,000 – 10,000
-      </span>
-</span>
-</a>
+{%- endfor -%}
+</div></div>
 </div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/price-10000-20000"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--collection_zwYxzT {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="EGP 10,000 – 20,000" class="collection-image--collection_zwYxzT image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ 'IMG_6909.jpg' | asset_url }}" srcset="{{ 'IMG_6909.jpg' | asset_url }} 360w, {{ 'IMG_6909.jpg' | asset_url }} 540w, {{ 'IMG_6909.jpg' | asset_url }} 720w, {{ 'IMG_6909.jpg' | asset_url }} 900w, {{ 'IMG_6909.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        EGP 10,000 – 20,000
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/price-20000-plus"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--collection_tdq9xa {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="EGP 20,000 &amp; Above" class="collection-image--collection_tdq9xa image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ 'IMG_6910.jpg' | asset_url }}" srcset="{{ 'IMG_6910.jpg' | asset_url }} 360w, {{ 'IMG_6910.jpg' | asset_url }} 540w, {{ 'IMG_6910.jpg' | asset_url }} 720w, {{ 'IMG_6910.jpg' | asset_url }} 900w, {{ 'IMG_6910.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        EGP 20,000 &amp; Above
-      </span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
+
 {% schema %}
-{
-  "name": "Collections Grid",
-  "settings": []
-}
+{"name": "Collections Grid", "settings": [{"type": "text", "id": "title", "label": "Heading", "default": "Shop by Price"}, {"type": "text", "id": "handles", "label": "Collection handles (comma separated)", "default": "rings,bracelets-bangles,necklaces,sets"}, {"type": "text", "id": "labels", "label": "Labels (comma separated, optional)", "default": "Under EGP 10000,EGP 10000 – 20000,EGP 20000 – 35000,EGP 35000 & Above"}, {"type": "text", "id": "links", "label": "Links (comma separated, optional)", "default": "/collections/all?filter.v.price.lte=10000,/collections/all?filter.v.price.gte=10000&filter.v.price.lte=20000,/collections/all?filter.v.price.gte=20000&filter.v.price.lte=35000,/collections/all?filter.v.price.gte=35000"}, {"type": "text", "id": "column_class", "label": "Column class", "default": "medium-up--one-quarter"}, {"type": "range", "id": "image_index", "label": "Product image to use", "min": 0, "max": 10, "step": 1, "default": 1}]}
 {% endschema %}

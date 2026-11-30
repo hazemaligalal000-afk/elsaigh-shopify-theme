@@ -1,150 +1,40 @@
-<div class="shopify-section index-section" id="shopify-section-template--28528413671738__story_tiles"><style data-shopify="">
-#shopify-section-template--28528413671738__story_tiles .collection-item:after,
-#shopify-section-template--28528413671738__story_tiles .collection-item:hover:after { opacity: 0 !important; }
-</style>
-<style data-shopify="">
+<div class="shopify-section index-section"><style data-shopify="">
+#shopify-section-{{ section.id }} .collection-item:after,
+#shopify-section-{{ section.id }} .collection-item:hover:after { opacity: 0 !important; }
 @media only screen and (max-width: 768px) {
-  #shopify-section-template--28528413671738__story_tiles .jw-mobile-carousel {
-    display: flex; flex-wrap: nowrap; overflow-x: auto;
-    -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
-    gap: 12px; margin: 0 !important; padding: 0 0 12px !important;
-    scrollbar-width: none;
-  }
-  #shopify-section-template--28528413671738__story_tiles .jw-mobile-carousel::-webkit-scrollbar { display: none; }
-  #shopify-section-template--28528413671738__story_tiles .jw-mobile-carousel > .grid__item {
-    flex: 0 0 62%; width: 62%; max-width: 62%;
-    margin: 0 !important; padding: 0 !important;
-    scroll-snap-align: start;
-  }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; gap: 12px; margin: 0 !important; padding: 0 0 12px !important; scrollbar-width: none; }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel > .grid__item { flex: 0 0 62%; width: 62%; max-width: 62%; margin: 0 !important; padding: 0 !important; scroll-snap-align: start; }
 }
 </style>
 <div class="page-width"><div class="section-header">
-<h2 class="section-header__title h2">Our Collections</h2>
-</div><div class="grid grid--uniform grid--no-gutters jw-mobile-carousel"><div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/diana"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_diana {
-            object-position: center center;
-          }
-        </style>
+<h2 class="section-header__title h2">{{ section.settings.title | escape }}</h2>
+</div><div class="grid grid--uniform grid--no-gutters jw-mobile-carousel">
+{%- assign tile_handles = section.settings.handles | split: ',' -%}
+{%- assign tile_labels = section.settings.labels | split: ',' -%}
+{%- assign tile_links = section.settings.links | split: ',' -%}
+{%- for raw_handle in tile_handles -%}
+{%- assign tile_handle = raw_handle | strip -%}
+{%- assign tile_collection = collections[tile_handle] -%}
+{%- assign tile_image = tile_collection.image -%}
+{%- assign pick = section.settings.image_index | plus: 0 -%}
+{%- if tile_image == blank -%}{%- assign tile_image = tile_collection.products[pick].featured_image | default: tile_collection.products.first.featured_image -%}{%- endif -%}
+{%- assign tile_label = tile_labels[forloop.index0] | strip | default: tile_collection.title -%}
+{%- assign tile_link = tile_links[forloop.index0] | strip | default: tile_collection.url -%}
+<div class="grid__item small--one-half {{ section.settings.column_class }}">
+<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="{{ tile_link }}"><div class="collection-image collection-image--square image-wrap">
 <image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Diana collection" class="collection-image--s_diana image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '0d63dddb20be64ef01089c5eeca53864.webp' | asset_url }}" srcset="{{ '0d63dddb20be64ef01089c5eeca53864.webp' | asset_url }} 360w, {{ '0d63dddb20be64ef01089c5eeca53864.webp' | asset_url }} 540w, {{ '0d63dddb20be64ef01089c5eeca53864.webp' | asset_url }} 720w, {{ '0d63dddb20be64ef01089c5eeca53864.webp' | asset_url }} 900w, {{ '0d63dddb20be64ef01089c5eeca53864.webp' | asset_url }} 1080w" width="1080"/>
+{%- if tile_image != blank -%}{{ tile_image | image_url: width: 1080 | image_tag: class: 'image-element', loading: 'lazy', sizes: '(min-width: 769px) 33vw, 50vw', widths: '360, 540, 720, 1080', alt: tile_label }}{%- endif -%}
 </image-element>
 </div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
+<span>{{ tile_label | escape }}</span>
 </span>
 </a>
 </div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/iris"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_iris {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Iris collection" class="collection-image--s_iris image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '94f27fb8b05b1fd45a7cd575d994f305.webp' | asset_url }}" srcset="{{ '94f27fb8b05b1fd45a7cd575d994f305.webp' | asset_url }} 360w, {{ '94f27fb8b05b1fd45a7cd575d994f305.webp' | asset_url }} 540w, {{ '94f27fb8b05b1fd45a7cd575d994f305.webp' | asset_url }} 720w, {{ '94f27fb8b05b1fd45a7cd575d994f305.webp' | asset_url }} 900w, {{ '94f27fb8b05b1fd45a7cd575d994f305.webp' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
-</span>
-</a>
+{%- endfor -%}
+</div></div>
 </div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/trendy"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_trendy {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Trendy collection" class="collection-image--s_trendy image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '28e534d1561d4e93e40d1a6b4c6fd1f9.webp' | asset_url }}" srcset="{{ '28e534d1561d4e93e40d1a6b4c6fd1f9.webp' | asset_url }} 360w, {{ '28e534d1561d4e93e40d1a6b4c6fd1f9.webp' | asset_url }} 540w, {{ '28e534d1561d4e93e40d1a6b4c6fd1f9.webp' | asset_url }} 720w, {{ '28e534d1561d4e93e40d1a6b4c6fd1f9.webp' | asset_url }} 900w, {{ '28e534d1561d4e93e40d1a6b4c6fd1f9.webp' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/eclat"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_eclat {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Eclat collection" class="collection-image--s_eclat image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '6f7d034c6cf827e63a31b05ff6a09af3.webp' | asset_url }}" srcset="{{ '6f7d034c6cf827e63a31b05ff6a09af3.webp' | asset_url }} 360w, {{ '6f7d034c6cf827e63a31b05ff6a09af3.webp' | asset_url }} 540w, {{ '6f7d034c6cf827e63a31b05ff6a09af3.webp' | asset_url }} 720w, {{ '6f7d034c6cf827e63a31b05ff6a09af3.webp' | asset_url }} 900w, {{ '6f7d034c6cf827e63a31b05ff6a09af3.webp' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/classic"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_classic {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Classics collection" class="collection-image--s_classic image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '04d933e4a18ab8002f052b960e5b53c6.webp' | asset_url }}" srcset="{{ '04d933e4a18ab8002f052b960e5b53c6.webp' | asset_url }} 360w, {{ '04d933e4a18ab8002f052b960e5b53c6.webp' | asset_url }} 540w, {{ '04d933e4a18ab8002f052b960e5b53c6.webp' | asset_url }} 720w, {{ '04d933e4a18ab8002f052b960e5b53c6.webp' | asset_url }} 900w, {{ '04d933e4a18ab8002f052b960e5b53c6.webp' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/letters"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_letters {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Diamond Letters collection" class="collection-image--s_letters image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '813afb5d7c3ece7aa7d9edca46a3de05.webp' | asset_url }}" srcset="{{ '813afb5d7c3ece7aa7d9edca46a3de05.webp' | asset_url }} 360w, {{ '813afb5d7c3ece7aa7d9edca46a3de05.webp' | asset_url }} 540w, {{ '813afb5d7c3ece7aa7d9edca46a3de05.webp' | asset_url }} 720w, {{ '813afb5d7c3ece7aa7d9edca46a3de05.webp' | asset_url }} 900w, {{ '813afb5d7c3ece7aa7d9edca46a3de05.webp' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-quarter">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="/collections/floats"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--s_floats {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara Floats collection" class="collection-image--s_floats image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 25vw, 50vw" src="{{ '4a311871d3c914d86a572956c6a93e3f.webp' | asset_url }}" srcset="{{ '4a311871d3c914d86a572956c6a93e3f.webp' | asset_url }} 360w, {{ '4a311871d3c914d86a572956c6a93e3f.webp' | asset_url }} 540w, {{ '4a311871d3c914d86a572956c6a93e3f.webp' | asset_url }} 720w, {{ '4a311871d3c914d86a572956c6a93e3f.webp' | asset_url }} 900w, {{ '4a311871d3c914d86a572956c6a93e3f.webp' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        ​
-      </span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
+
 {% schema %}
-{
-  "name": "Story Tiles",
-  "settings": []
-}
+{"name": "Story Tiles", "settings": [{"type": "text", "id": "title", "label": "Heading", "default": "Our Collections"}, {"type": "text", "id": "handles", "label": "Collection handles (comma separated)", "default": "sets,necklaces,rings,bracelets-bangles"}, {"type": "text", "id": "labels", "label": "Labels (comma separated, optional)"}, {"type": "text", "id": "links", "label": "Links (comma separated, optional)"}, {"type": "text", "id": "column_class", "label": "Column class", "default": "medium-up--one-quarter"}, {"type": "range", "id": "image_index", "label": "Product image to use", "min": 0, "max": 10, "step": 1, "default": 2}]}
 {% endschema %}

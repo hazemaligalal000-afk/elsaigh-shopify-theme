@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "hero_carousel": {
+      "type": "hero-carousel",
+      "settings": {}
+    },
+    "category_tiles": {
+      "type": "category-tiles",
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "new_arrivals": {
+      "type": "new-arrivals",
+      "settings": {}
+    },
+    "story_tiles": {
+      "type": "story-tiles",
+      "settings": {}
+    },
+    "diamond_feature": {
+      "type": "diamond-feature",
+      "settings": {}
+    },
+    "featured_collections_grid": {
+      "type": "featured-collections-grid",
+      "settings": {}
+    },
+    "positioning": {
+      "type": "positioning",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_carousel",
+    "category_tiles",
+    "featured_collection",
+    "new_arrivals",
+    "story_tiles",
+    "diamond_feature",
+    "featured_collections_grid",
+    "positioning",
+    "newsletter"
+  ]
+}

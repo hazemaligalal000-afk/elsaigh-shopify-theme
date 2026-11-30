@@ -1,0 +1,27 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close"
+    },
+    "search": {
+      "search": "Search"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "on_sale": "Sale",
+      "quick_view": "Quick View",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Cart",
+      "checkout": "Checkout"
+    }
+  }
+}

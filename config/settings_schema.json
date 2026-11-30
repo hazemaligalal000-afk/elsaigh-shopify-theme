@@ -1,0 +1,51 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Elsaigh - Impulse Luxury",
+    "theme_version": "1.0.0",
+    "theme_author": "Elsaigh",
+    "theme_documentation_url": "https://elsaigh.com",
+    "theme_support_url": "https://elsaigh.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Accent Color",
+        "default": "#4A154B"
+      },
+      {
+        "type": "color",
+        "id": "color_btn_primary",
+        "label": "Primary Button Color",
+        "default": "#4A154B"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement",
+        "label": "Announcement Bar Background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_text",
+        "label": "Announcement Bar Text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_footer",
+        "label": "Footer Background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_text",
+        "label": "Footer Text",
+        "default": "#FFFFFF"
+      }
+    ]
+  }
+]

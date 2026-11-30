@@ -1,4 +1,4 @@
-<div class="valu-installments">
+<div class="valu-installments es-valu-band">
 <div class="valu-title">{{ section.settings.title | escape }}</div>
 {%- if section.settings.logo != blank -%}
 {{ section.settings.logo | image_url: width: 150 | image_tag: class: 'valu-logo', width: 75, height: 75, alt: 'valU' }}
@@ -7,9 +7,9 @@
 {%- endif -%}
 </div>
 <style>
-.valu-installments { width: 100%; text-align: center; padding: 18px 0 22px; }
-.valu-installments .valu-title { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
-.valu-installments .valu-logo { display: block; margin: 0 auto; width: 75px; height: 75px; object-fit: contain; }
+.es-valu-band.valu-installments { width: 100%; text-align: center; padding: 18px 0 22px !important; border: 0 !important; background: transparent !important; }
+.es-valu-band .valu-title { color: #9a9a9a !important; font-weight: 400 !important; font-size: 15px !important; letter-spacing: 2px !important; text-transform: uppercase; margin-bottom: 14px !important; }
+.es-valu-band .valu-logo { display: block; margin: 0 auto; width: 75px; height: 75px; object-fit: contain; }
 </style>
 
 {% schema %}

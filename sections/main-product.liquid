@@ -94,7 +94,7 @@
 </div>
 </div>
 {%- assign rec_collection = collections[section.settings.related_handle] -%}
-{%- for c in product.collections -%}{%- if c.handle != 'all' and c.products_count > 1 -%}{%- assign rec_collection = c -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- for c in product.collections -%}{%- if c.handle != 'all' and c.products_count > 4 -%}{%- assign rec_collection = c -%}{%- break -%}{%- endif -%}{%- endfor -%}
 {%- if rec_collection != blank and rec_collection.products_count > 1 -%}
 <div class="index-section es-related"><div class="page-width">
 <div class="section-header"><h2 class="section-header__title h2">{{ section.settings.related_title | escape }}</h2></div>

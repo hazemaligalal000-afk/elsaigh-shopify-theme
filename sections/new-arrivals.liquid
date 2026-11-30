@@ -1,175 +1,40 @@
-<div class="shopify-section index-section" id="shopify-section-template--28528413671738__new_arrivals"><div data-context="featured-collection" data-section-id="template--28528413671738__new_arrivals" data-section-type="collection-grid" id="CollectionSection-template--28528413671738__new_arrivals"><div class="page-width">
+{%- assign grid_collection = collections[section.settings.collection_handle] -%}
+{%- if grid_collection == blank or grid_collection.products_count == 0 -%}{%- assign grid_collection = collections.all -%}{%- endif -%}
+<div class="shopify-section index-section"><div data-context="featured-collection" data-section-id="{{ section.id }}" data-section-type="collection-grid" id="CollectionSection-{{ section.id }}"><div class="page-width">
 <div class="section-header">
-<h2 class="section-header__title h3">
-          New Arrivals
-        </h2><a class="btn btn--secondary btn--small section-header__link" href="/collections/new-arrivals">View all</a></div>
+<h2 class="section-header__title h2">{{ section.settings.title | escape }}</h2><a class="btn btn--secondary btn--small section-header__link" href="{{ grid_collection.url }}">{{ section.settings.view_all_label | escape }}</a></div>
 </div><div class="page-width page-width--flush-small">
 <div class="grid-overflow-wrapper">
 <div class="grid grid--uniform" data-aos="overflow__animation">
-<div class="grid__item grid-product small--one-half medium-up--one-quarter grid-product__has-quick-shop" data-aos="row-of-4" data-product-handle="letter-w-diamond-necklace" data-product-id="7984801546282">
-<div class="grid-product__content"><div class="grid-product__tag grid-product__tag--sale">
-          Sale
-        </div><div class="grid__item-image-wrapper">
+{%- if section.settings.reverse -%}{%- assign grid_products = grid_collection.products | reverse -%}{%- else -%}{%- assign grid_products = grid_collection.products -%}{%- endif -%}
+{%- for product in grid_products limit: section.settings.limit -%}
+<div class="grid__item grid-product small--one-half medium-up--one-quarter" data-aos="row-of-4" data-product-handle="{{ product.handle }}" data-product-id="{{ product.id }}">
+<div class="grid-product__content">{%- if product.compare_at_price > product.price -%}<div class="grid-product__tag grid-product__tag--sale">Sale</div>{%- endif -%}<div class="grid__item-image-wrapper">
 <div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
 <image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1258.3636363636365" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ 'DB0B53FB-FA6D-4E2C-A679-3C9201FE0501.jpg' | asset_url }}" srcset="{{ 'DB0B53FB-FA6D-4E2C-A679-3C9201FE0501.jpg' | asset_url }} 360w, {{ 'DB0B53FB-FA6D-4E2C-A679-3C9201FE0501.jpg' | asset_url }} 540w, {{ 'DB0B53FB-FA6D-4E2C-A679-3C9201FE0501.jpg' | asset_url }} 720w, {{ 'DB0B53FB-FA6D-4E2C-A679-3C9201FE0501.jpg' | asset_url }} 900w, {{ 'DB0B53FB-FA6D-4E2C-A679-3C9201FE0501.jpg' | asset_url }} 1080w" width="1080"/>
+{%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 1080 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 39vw', widths: '360, 540, 720, 900, 1080', alt: product.title }}{%- endif -%}
 </image-element>
-</div><div class="grid-product__secondary-image small--hide">
+</div>{%- if product.images.size > 1 -%}<div class="grid-product__secondary-image small--hide">
 <image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1200.0" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ '3A31E071-686F-4ABB-829C-C10DC6D26F8C.jpg' | asset_url }}" srcset="{{ '3A31E071-686F-4ABB-829C-C10DC6D26F8C.jpg' | asset_url }} 360w, {{ '3A31E071-686F-4ABB-829C-C10DC6D26F8C.jpg' | asset_url }} 540w, {{ '3A31E071-686F-4ABB-829C-C10DC6D26F8C.jpg' | asset_url }} 720w, {{ '3A31E071-686F-4ABB-829C-C10DC6D26F8C.jpg' | asset_url }} 1000w" width="1000"/>
+{{ product.images[1] | image_url: width: 1000 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 39vw', widths: '360, 540, 720, 1000', alt: product.title }}
 </image-element>
-</div><button class="quick-product__btn btn--not-ready js-modal-open-quick-modal-7984801546282 small--hide">
-            Quick View
-          </button></div>
-<a class="grid-product__link" href="/collections/new-arrivals/products/letter-w-diamond-necklace">
+</div>{%- endif -%}</div>
+<a class="grid-product__link" href="{{ product.url | within: grid_collection }}">
 <div class="grid-product__meta">
-<div class="grid-product__title grid-product__title--body">Letter W Diamond Necklace</div><div class="grid-product__price"><span class="visually-hidden">Regular price</span>
-<span class="grid-product__price--original">LE 31,600.00</span>
-<span class="visually-hidden">Sale price</span>LE 26,800.00
-<span class="grid-product__price--savings">
-                  Save 15%
-                </span></div></div>
+<div class="grid-product__title grid-product__title--body">{{ product.title | escape }}</div><div class="grid-product__price">{%- if product.compare_at_price > product.price -%}<span class="visually-hidden">Regular price</span>
+<span class="grid-product__price--original">{{ product.compare_at_price | money }}</span>
+<span class="visually-hidden">Sale price</span>{%- endif -%}{{ product.price | money }}</div></div>
 </a>
 </div>
-</div><div class="modal modal--square modal--quick-shop" data-product-id="7984801546282" id="QuickShopModal-7984801546282">
-<div class="modal__inner">
-<div class="modal__centered">
-<div class="modal__centered-content">
-<div id="QuickShopHolder-letter-w-diamond-necklace"></div>
-</div>
-<button class="modal__close js-modal-close text-link" type="button">
-<svg aria-hidden="true" class="icon icon-close" focusable="false" role="presentation" viewbox="0 0 64 64"><title>icon-X</title><path d="m19 17.61 27.12 27.13m0-27.12L19 44.74"></path></svg>
-<span class="icon__fallback-text">"Close (esc)"</span>
-</button>
 </div>
 </div>
-</div>
-</div>
-<div class="grid__item grid-product small--one-half medium-up--one-quarter grid-product__has-quick-shop" data-aos="row-of-4" data-product-handle="letter-r-diamond-necklace" data-product-id="7984801513514">
-<div class="grid-product__content"><div class="grid-product__tag grid-product__tag--sale">
-          Sale
-        </div><div class="grid__item-image-wrapper">
-<div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1447.2361809045226" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ '92D53499-DD73-412B-8517-360B2C6F7084.jpg' | asset_url }}" srcset="{{ '92D53499-DD73-412B-8517-360B2C6F7084.jpg' | asset_url }} 360w, {{ '92D53499-DD73-412B-8517-360B2C6F7084.jpg' | asset_url }} 540w, {{ '92D53499-DD73-412B-8517-360B2C6F7084.jpg' | asset_url }} 720w, {{ '92D53499-DD73-412B-8517-360B2C6F7084.jpg' | asset_url }} 900w, {{ '92D53499-DD73-412B-8517-360B2C6F7084.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><div class="grid-product__secondary-image small--hide">
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1340.033500837521" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ '256E3E3F-101C-4220-A4DD-E9A124858DB9.jpg' | asset_url }}" srcset="{{ '256E3E3F-101C-4220-A4DD-E9A124858DB9.jpg' | asset_url }} 360w, {{ '256E3E3F-101C-4220-A4DD-E9A124858DB9.jpg' | asset_url }} 540w, {{ '256E3E3F-101C-4220-A4DD-E9A124858DB9.jpg' | asset_url }} 720w, {{ '256E3E3F-101C-4220-A4DD-E9A124858DB9.jpg' | asset_url }} 1000w" width="1000"/>
-</image-element>
-</div><button class="quick-product__btn btn--not-ready js-modal-open-quick-modal-7984801513514 small--hide">
-            Quick View
-          </button></div>
-<a class="grid-product__link" href="/collections/new-arrivals/products/letter-r-diamond-necklace">
-<div class="grid-product__meta">
-<div class="grid-product__title grid-product__title--body">Letter R Diamond Necklace</div><div class="grid-product__price"><span class="visually-hidden">Regular price</span>
-<span class="grid-product__price--original">LE 31,600.00</span>
-<span class="visually-hidden">Sale price</span>LE 26,800.00
-<span class="grid-product__price--savings">
-                  Save 15%
-                </span></div></div>
-</a>
-</div>
-</div><div class="modal modal--square modal--quick-shop" data-product-id="7984801513514" id="QuickShopModal-7984801513514">
-<div class="modal__inner">
-<div class="modal__centered">
-<div class="modal__centered-content">
-<div id="QuickShopHolder-letter-r-diamond-necklace"></div>
-</div>
-<button class="modal__close js-modal-close text-link" type="button">
-<svg aria-hidden="true" class="icon icon-close" focusable="false" role="presentation" viewbox="0 0 64 64"><title>icon-X</title><path d="m19 17.61 27.12 27.13m0-27.12L19 44.74"></path></svg>
-<span class="icon__fallback-text">"Close (esc)"</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<div class="grid__item grid-product small--one-half medium-up--one-quarter grid-product__has-quick-shop" data-aos="row-of-4" data-product-handle="letter-l-diamond-necklace" data-product-id="7984801480746">
-<div class="grid-product__content"><div class="grid-product__tag grid-product__tag--sale">
-          Sale
-        </div><div class="grid__item-image-wrapper">
-<div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1318.909090909091" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ 'FA92FD66-E7BF-4F4C-9C6E-E950DDC430F6.jpg' | asset_url }}" srcset="{{ 'FA92FD66-E7BF-4F4C-9C6E-E950DDC430F6.jpg' | asset_url }} 360w, {{ 'FA92FD66-E7BF-4F4C-9C6E-E950DDC430F6.jpg' | asset_url }} 540w, {{ 'FA92FD66-E7BF-4F4C-9C6E-E950DDC430F6.jpg' | asset_url }} 720w, {{ 'FA92FD66-E7BF-4F4C-9C6E-E950DDC430F6.jpg' | asset_url }} 900w, {{ 'FA92FD66-E7BF-4F4C-9C6E-E950DDC430F6.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><div class="grid-product__secondary-image small--hide">
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1237.121212121212" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ 'FCCCD807-38F4-45AA-AC78-0E4D0AECD7EE.jpg' | asset_url }}" srcset="{{ 'FCCCD807-38F4-45AA-AC78-0E4D0AECD7EE.jpg' | asset_url }} 360w, {{ 'FCCCD807-38F4-45AA-AC78-0E4D0AECD7EE.jpg' | asset_url }} 540w, {{ 'FCCCD807-38F4-45AA-AC78-0E4D0AECD7EE.jpg' | asset_url }} 720w, {{ 'FCCCD807-38F4-45AA-AC78-0E4D0AECD7EE.jpg' | asset_url }} 1000w" width="1000"/>
-</image-element>
-</div><button class="quick-product__btn btn--not-ready js-modal-open-quick-modal-7984801480746 small--hide">
-            Quick View
-          </button></div>
-<a class="grid-product__link" href="/collections/new-arrivals/products/letter-l-diamond-necklace">
-<div class="grid-product__meta">
-<div class="grid-product__title grid-product__title--body">Letter L Diamond Necklace</div><div class="grid-product__price"><span class="visually-hidden">Regular price</span>
-<span class="grid-product__price--original">LE 31,600.00</span>
-<span class="visually-hidden">Sale price</span>LE 26,800.00
-<span class="grid-product__price--savings">
-                  Save 15%
-                </span></div></div>
-</a>
-</div>
-</div><div class="modal modal--square modal--quick-shop" data-product-id="7984801480746" id="QuickShopModal-7984801480746">
-<div class="modal__inner">
-<div class="modal__centered">
-<div class="modal__centered-content">
-<div id="QuickShopHolder-letter-l-diamond-necklace"></div>
-</div>
-<button class="modal__close js-modal-close text-link" type="button">
-<svg aria-hidden="true" class="icon icon-close" focusable="false" role="presentation" viewbox="0 0 64 64"><title>icon-X</title><path d="m19 17.61 27.12 27.13m0-27.12L19 44.74"></path></svg>
-<span class="icon__fallback-text">"Close (esc)"</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<div class="grid__item grid-product small--one-half medium-up--one-quarter grid-product__has-quick-shop" data-aos="row-of-4" data-product-handle="letter-h-diamond-necklace" data-product-id="7984801415210">
-<div class="grid-product__content"><div class="grid-product__tag grid-product__tag--sale">
-          Sale
-        </div><div class="grid__item-image-wrapper">
-<div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1264.0909090909092" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ 'BFCC26CA-6BE3-497A-A15C-CF2385720129.jpg' | asset_url }}" srcset="{{ 'BFCC26CA-6BE3-497A-A15C-CF2385720129.jpg' | asset_url }} 360w, {{ 'BFCC26CA-6BE3-497A-A15C-CF2385720129.jpg' | asset_url }} 540w, {{ 'BFCC26CA-6BE3-497A-A15C-CF2385720129.jpg' | asset_url }} 720w, {{ 'BFCC26CA-6BE3-497A-A15C-CF2385720129.jpg' | asset_url }} 900w, {{ 'BFCC26CA-6BE3-497A-A15C-CF2385720129.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><div class="grid-product__secondary-image small--hide">
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="" class="image-style-- image-element" height="1220.4545454545455" loading="eager" sizes="(min-width: 769px) 25vw, 39vw" src="{{ '3B11CF1D-C869-4219-9A5B-802404DABA3E.jpg' | asset_url }}" srcset="{{ '3B11CF1D-C869-4219-9A5B-802404DABA3E.jpg' | asset_url }} 360w, {{ '3B11CF1D-C869-4219-9A5B-802404DABA3E.jpg' | asset_url }} 540w, {{ '3B11CF1D-C869-4219-9A5B-802404DABA3E.jpg' | asset_url }} 720w, {{ '3B11CF1D-C869-4219-9A5B-802404DABA3E.jpg' | asset_url }} 1000w" width="1000"/>
-</image-element>
-</div><button class="quick-product__btn btn--not-ready js-modal-open-quick-modal-7984801415210 small--hide">
-            Quick View
-          </button></div>
-<a class="grid-product__link" href="/collections/new-arrivals/products/letter-h-diamond-necklace">
-<div class="grid-product__meta">
-<div class="grid-product__title grid-product__title--body">Letter H Diamond Necklace</div><div class="grid-product__price"><span class="visually-hidden">Regular price</span>
-<span class="grid-product__price--original">LE 31,600.00</span>
-<span class="visually-hidden">Sale price</span>LE 26,800.00
-<span class="grid-product__price--savings">
-                  Save 15%
-                </span></div></div>
-</a>
-</div>
-</div><div class="modal modal--square modal--quick-shop" data-product-id="7984801415210" id="QuickShopModal-7984801415210">
-<div class="modal__inner">
-<div class="modal__centered">
-<div class="modal__centered-content">
-<div id="QuickShopHolder-letter-h-diamond-necklace"></div>
-</div>
-<button class="modal__close js-modal-close text-link" type="button">
-<svg aria-hidden="true" class="icon icon-close" focusable="false" role="presentation" viewbox="0 0 64 64"><title>icon-X</title><path d="m19 17.61 27.12 27.13m0-27.12L19 44.74"></path></svg>
-<span class="icon__fallback-text">"Close (esc)"</span>
-</button>
+{%- endfor -%}
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-</div>
-</div>
-</div>
+
 {% schema %}
-{
-  "name": "New Arrivals",
-  "settings": []
-}
+{"name": "New Arrivals", "settings": [{"type": "text", "id": "title", "label": "Heading", "default": "New Arrivals"}, {"type": "text", "id": "collection_handle", "label": "Collection handle", "default": "all"}, {"type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4}, {"type": "checkbox", "id": "reverse", "label": "Newest first", "default": true}, {"type": "text", "id": "view_all_label", "label": "View all label", "default": "View all"}]}
 {% endschema %}

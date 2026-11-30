@@ -33,7 +33,10 @@
     },
     "story_tiles": {
       "type": "story-tiles",
-      "settings": {}
+      "settings": {
+        "handles": "butterfly,blossom,golden-beads,links-chains,sparkle,colors,textured-gold",
+        "image_index": 0
+      }
     },
     "diamond_feature": {
       "type": "diamond-feature",

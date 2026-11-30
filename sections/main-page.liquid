@@ -1,0 +1,21 @@
+<main class="el-page page-width" style="--el-page-width: {{ section.settings.content_width }}px;">
+{% if section.settings.show_title %}<h1 class="el-page__title">{{ page.title | escape }}</h1>{% endif %}
+<div class="el-page__content rte">{{ page.content }}</div>
+</main>
+<style>
+.el-page { max-width: var(--el-page-width); margin: 0 auto; padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+.el-page__title { margin-bottom: 28px; text-align: center; text-transform: uppercase; font-size: 38px; font-weight: 700; }
+.el-page__content img { max-width: 100%; height: auto; }
+@media(max-width:749px) { .el-page { padding-top: {{ section.settings.padding_top | divided_by: 2 }}px; padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px; } .el-page__title { font-size: 28px; } }
+</style>
+{% schema %}
+{
+"name":"Page content",
+"settings":[
+{"type":"checkbox","id":"show_title","label":"Show page title","default":true},
+{"type":"range","id":"content_width","label":"Content width","min":600,"max":1400,"step":50,"default":1000,"unit":"px"},
+{"type":"range","id":"padding_top","label":"Top spacing","min":0,"max":120,"step":8,"default":48,"unit":"px"},
+{"type":"range","id":"padding_bottom","label":"Bottom spacing","min":0,"max":120,"step":8,"default":64,"unit":"px"}
+]
+}
+{% endschema %}

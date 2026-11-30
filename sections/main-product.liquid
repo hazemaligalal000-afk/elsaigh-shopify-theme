@@ -1,0 +1,186 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<div class="page-content page-content--product es-product" id="ProductSection-{{ section.id }}">
+<div class="page-width">
+<div class="grid grid--product-images--partial">
+<div class="grid__item medium-up--one-half product-single__sticky">
+<div class="es-gallery" data-es-gallery>
+<div class="es-gallery__main">
+{%- for image in product.images -%}
+<img class="es-gallery__img{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" src="{{ image | image_url: width: 1400 }}" srcset="{{ image | image_url: width: 700 }} 700w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1400 }} 1400w" sizes="(min-width: 769px) 50vw, 100vw" alt="{{ image.alt | default: product.title | escape }}" width="{{ image.width }}" height="{{ image.height }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+{%- endfor -%}
+</div>
+{%- if product.images.size > 1 -%}
+<div class="es-gallery__thumbs small--hide">
+{%- for image in product.images -%}
+<button type="button" class="es-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>
+{%- endfor -%}
+</div>
+<div class="es-gallery__dots medium-up--hide">
+{%- for image in product.images -%}<button type="button" class="es-gallery__dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ forloop.index }}"></button>{%- endfor -%}
+</div>
+{%- endif -%}
+</div>
+</div>
+<div class="grid__item medium-up--one-half">
+<div class="product-single__meta">
+<div class="product-block product-block--header">
+<nav class="breadcrumb" aria-label="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- if collection -%} <a href="{{ collection.url }}">{{ collection.title | escape }}</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- endif -%}</nav>
+<h1 class="h2 product-single__title">{{ product.title | escape }}</h1>
+</div>
+<div class="product-block product-block--price">
+{%- if current_variant.compare_at_price > current_variant.price -%}
+<span class="visually-hidden">Regular price</span><span class="product__price product__price--compare">{{ current_variant.compare_at_price | money }}</span>
+<span class="visually-hidden">Sale price</span><span class="product__price on-sale">{{ current_variant.price | money }}</span>
+{%- assign saving = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+<span class="product__price-savings">Save {{ saving }}%</span>
+{%- else -%}
+<span class="product__price">{{ current_variant.price | money }}</span>
+{%- endif -%}
+{%- if section.settings.policy_text != blank -%}<div class="product__policies rte">{{ section.settings.policy_text }}</div>{%- endif -%}
+</div>
+{%- if section.settings.show_valu -%}
+<div class="product-block"><div class="valu-installments es-valu-band"><div class="valu-title">{{ section.settings.valu_text | escape }}</div><img class="valu-logo" src="{{ 'valuegypt_logo.jpg' | asset_url }}" alt="valU" width="75" height="75" loading="lazy"></div></div>
+{%- endif -%}
+<div class="product-block">
+<div class="es-specs">
+<h4>Specifications</h4>
+<table><tbody>
+{%- if product.type != blank -%}<tr><td>Category</td><td>{{ product.type | escape }}</td></tr>{%- endif -%}
+<tr><td>Brand</td><td>{{ product.vendor | escape }}</td></tr>
+{%- for option in product.options_with_values -%}{%- unless option.name == 'Title' -%}<tr><td>{{ option.name | escape }}</td><td>{{ option.selected_value | escape }}</td></tr>{%- endunless -%}{%- endfor -%}
+{%- if current_variant.sku != blank -%}<tr><td>Style number</td><td>{{ current_variant.sku | escape }}</td></tr>{%- endif -%}
+</tbody></table>
+</div>
+</div>
+{%- form 'product', product, class: 'product-single__form', id: 'ProductForm-main' -%}
+{%- unless product.has_only_default_variant -%}
+<div class="product-block">
+<label class="variant__label" for="es-variant">Options</label>
+<select id="es-variant" class="es-variant-select" onchange="window.location.search='variant='+this.value">
+{%- for variant in product.variants -%}<option value="{{ variant.id }}"{% if variant == current_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}</option>{%- endfor -%}
+</select>
+</div>
+{%- endunless -%}
+<input type="hidden" name="id" value="{{ current_variant.id }}">
+<div class="product-block">
+<div class="product__quantity">
+<label class="variant__label" for="es-qty">Quantity</label>
+<div class="es-qty"><button type="button" class="es-qty__btn" data-es-qty="-1" aria-label="-">&minus;</button><input id="es-qty" type="number" name="quantity" value="1" min="1" class="es-qty__num"><button type="button" class="es-qty__btn" data-es-qty="1" aria-label="+">+</button></div>
+</div>
+</div>
+<div class="product-block">
+<button type="submit" name="add" class="btn btn--secondary btn--full es-add-to-cart"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+<div class="es-buy-now">{{ form | payment_button }}</div>
+</div>
+{%- endform -%}
+{%- if section.settings.point_1 != blank or section.settings.point_2 != blank or section.settings.point_3 != blank -%}
+<div class="product-block product-block--sales-point">
+<ul class="es-points">
+{%- if section.settings.point_1 != blank -%}<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>{{ section.settings.point_1 | escape }}</span></li>{%- endif -%}
+{%- if section.settings.point_2 != blank -%}<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span>{{ section.settings.point_2 | escape }}</span></li>{%- endif -%}
+{%- if section.settings.point_3 != blank -%}<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span>{{ section.settings.point_3 | escape }}</span></li>{%- endif -%}
+</ul>
+</div>
+{%- endif -%}
+{%- if section.settings.note != blank -%}
+<div class="product-block"><div class="es-note"><strong>{{ section.settings.note_title | escape }}</strong><div class="rte">{{ section.settings.note }}</div></div></div>
+{%- endif -%}
+{%- if product.description != blank -%}
+<div class="product-block"><div class="rte es-description">{{ product.description }}</div></div>
+{%- endif -%}
+</div>
+</div>
+</div>
+</div>
+</div>
+{%- assign rec_collection = collections[section.settings.related_handle] -%}
+{%- for c in product.collections -%}{%- if c.handle != 'all' and c.products_count > 1 -%}{%- assign rec_collection = c -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if rec_collection != blank and rec_collection.products_count > 1 -%}
+<div class="index-section es-related"><div class="page-width">
+<div class="section-header"><h2 class="section-header__title h2">{{ section.settings.related_title | escape }}</h2></div>
+<div class="grid grid--uniform">
+{%- assign shown = 0 -%}
+{%- for p in rec_collection.products -%}
+{%- if p.id != product.id and shown < 4 -%}
+{%- assign shown = shown | plus: 1 -%}
+<div class="grid__item grid-product small--one-half medium-up--one-quarter">
+<div class="grid-product__content"><div class="grid__item-image-wrapper"><div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
+{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 900 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: p.title }}{%- endif -%}
+</div></div>
+<a class="grid-product__link" href="{{ p.url }}"><div class="grid-product__meta"><div class="grid-product__title grid-product__title--body">{{ p.title | escape }}</div><div class="grid-product__price">{%- if p.compare_at_price > p.price -%}<span class="grid-product__price--original">{{ p.compare_at_price | money }}</span> {%- endif -%}{{ p.price | money }}</div></div></a>
+</div></div>
+</div>
+{%- endif -%}
+{%- endfor -%}
+</div>
+</div></div>{%- endif -%}<style>
+.es-product { padding-top: 30px; padding-bottom: 40px; }
+.es-gallery__main { position: relative; background: #f6f1eb; }
+.es-gallery__img { display: none; width: 100%; height: auto; }
+.es-gallery__img.is-active { display: block; }
+.es-gallery__thumbs { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; }
+.es-gallery__thumb { flex: 0 0 auto; width: 62px; height: 88px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; }
+.es-gallery__thumb.is-active { border-color: #000; }
+.es-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.es-gallery__dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.es-gallery__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #000; background: transparent; padding: 0; }
+.es-gallery__dot.is-active { background: #000; }
+.es-product .product-single__meta { padding-left: 30px; }
+.es-product .breadcrumb { font-size: 15px; margin-bottom: 10px; }
+.es-product .breadcrumb a { color: inherit; text-decoration: none; }
+.es-product .product-single__title { font-size: 38px; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: .025em; margin-bottom: 10px; }
+.es-product .product-block { margin-bottom: 25px; }
+.es-product .product-block--header { margin-bottom: 15px; }
+.es-product .product__price { font-size: 20px; margin-right: 8px; }
+.es-product .product__price--compare { text-decoration: line-through; }
+.es-product .product__price-savings { color: #c93a3a; font-size: 16px; }
+.es-product .product__policies { font-size: 14px; margin-top: 2px; }
+.es-product .es-valu-band.valu-installments { padding: 10px 0 0 !important; border: 0 !important; background: transparent !important; text-align: center; }
+.es-product .es-valu-band .valu-title { color: #9a9a9a !important; font-weight: 400 !important; font-size: 15px !important; letter-spacing: 2px !important; text-transform: uppercase; margin-bottom: 14px !important; }
+.es-product .es-valu-band .valu-logo { display: block; margin: 0 auto; width: 75px; height: 75px; object-fit: contain; }
+.es-specs h4 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin: 0 0 10px; }
+.es-specs table { width: 100%; border-collapse: collapse; }
+.es-specs td { padding: 7px 0; border-bottom: 1px solid #e6e6e6; font-size: 15px; width: 50%; }
+.es-specs td:first-child { color: #8a8a8a; }
+.es-product .variant__label { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+.es-variant-select { min-width: 220px; padding: 10px; }
+.es-qty { display: inline-flex; align-items: center; border: 1px solid #e0e0e0; }
+.es-qty__btn { width: 30px; height: 32px; border: 0; background: none; cursor: pointer; font-size: 16px; }
+.es-qty__num { width: 36px; height: 32px; border: 0; text-align: center; -moz-appearance: textfield; padding: 0; }
+.es-qty__num::-webkit-inner-spin-button, .es-qty__num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+html body .es-product .btn.es-add-to-cart { display: block; width: 100%; background: #fff !important; color: #000 !important; border: 1px solid #000 !important; border-radius: 30px; padding: 12px 20px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 10px; cursor: pointer; }
+.es-buy-now .shopify-payment-button__button--unbranded { background: #000 !important; color: #fff !important; border-radius: 30px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: .2em !important; text-transform: uppercase; padding: 13px 20px !important; }
+.es-buy-now .shopify-payment-button__more-options { display: none; }
+.es-points { list-style: none; margin: 0; padding: 0; }
+.es-points li { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 16px; }
+.es-note { background: #f9f9f9; border: 1px solid #ececec; padding: 16px; font-size: 14px; }
+.es-note .rte p { margin: 8px 0 0; }
+.es-related { padding-top: 40px; padding-bottom: 40px; }
+.es-related .grid-product__meta { text-align: center; padding-top: 10px; }
+@media (max-width: 768px) { .es-product .product-single__meta { padding-left: 0; margin-top: 20px; } .es-product .product-single__title { font-size: 28px; } }
+</style>
+<script>
+(function(){
+var root = document.getElementById('ProductSection-{{ section.id }}'); if (!root) return;
+var imgs = root.querySelectorAll('.es-gallery__img'), btns = root.querySelectorAll('.es-gallery__thumb, .es-gallery__dot');
+function show(i){ imgs.forEach(function(el){ el.classList.toggle('is-active', el.dataset.index == i); }); btns.forEach(function(el){ el.classList.toggle('is-active', el.dataset.index == i); }); }
+btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.index); }); });
+var cur = 0, startX = null, main = root.querySelector('.es-gallery__main');
+if (main) { main.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true}); main.addEventListener('touchend', function(e){ if (startX === null) return; var dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 40) { cur = (cur + (dx < 0 ? 1 : -1) + imgs.length) % imgs.length; show(cur); } startX = null; }); }
+root.querySelectorAll('[data-es-qty]').forEach(function(b){ b.addEventListener('click', function(){ var n = root.querySelector('.es-qty__num'); n.value = Math.max(1, (parseInt(n.value, 10) || 1) + parseInt(b.dataset.esQty, 10)); }); });
+})();
+</script>
+{% schema %}
+{"name": "Product page", "settings": [
+{"type": "richtext", "id": "policy_text", "label": "Text under price", "default": "<p>Shipping calculated at checkout.</p>"},
+{"type": "checkbox", "id": "show_valu", "label": "Show valU installments", "default": true},
+{"type": "text", "id": "valu_text", "label": "Installments text", "default": "Pay in easy monthly installments"},
+{"type": "text", "id": "point_1", "label": "Point 1"},
+{"type": "text", "id": "point_2", "label": "Point 2", "default": "Delivery in Cairo & Giza take 1-3 days"},
+{"type": "text", "id": "point_3", "label": "Point 3", "default": "Delivery in Alex take 3-5 days"},
+{"type": "text", "id": "note_title", "label": "Note title", "default": "Kindly Note"},
+{"type": "richtext", "id": "note", "label": "Note text"},
+{"type": "text", "id": "related_title", "label": "Related products heading", "default": "You may also like"},
+{"type": "text", "id": "related_handle", "label": "Fallback related collection handle", "default": "all"}
+]}
+{% endschema %}

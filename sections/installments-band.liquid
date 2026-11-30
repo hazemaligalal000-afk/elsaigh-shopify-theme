@@ -4,13 +4,13 @@
 {{ section.settings.logo | image_url: width: 150 | image_tag: class: 'valu-logo', width: 75, height: 75, alt: 'valU' }}
 {%- else -%}
 <img class="valu-logo" src="{{ 'valuegypt_logo.jpg' | asset_url }}" alt="valU" width="75" height="75" loading="lazy">
-{%- endif -%}
+{%- endif -%}<img class="es-pay-logo" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image_d369b93f-2569-4b70-a42f-7bb1d5ffa745.png?width=240" alt="CIB installments" width="96" height="52" loading="lazy"><img class="es-pay-logo es-pay-logo--nbe" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image.jpg?width=300" alt="National Bank of Egypt installments" width="96" height="52" loading="lazy"><img class="es-pay-logo es-pay-logo--tru" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image_78f9d695-2197-4c85-ac49-16d6de5410ff.png?width=240" alt="TRU installments" width="96" height="52" loading="lazy">
 </div>
 <style>
 .es-valu-band.valu-installments { width: 100%; text-align: center; padding: 18px 0 22px !important; border: 0 !important; background: transparent !important; }
 .es-valu-band .valu-title { color: #9a9a9a !important; font-weight: 400 !important; font-size: 15px !important; letter-spacing: 2px !important; text-transform: uppercase; margin-bottom: 14px !important; }
 .es-valu-band .valu-logo { display: block; margin: 0 auto; width: 75px; height: 75px; object-fit: contain; }
-</style>
+.es-valu-band.valu-installments{display:flex !important;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px}.es-valu-band.valu-installments .valu-title{flex-basis:100%;margin-bottom:4px !important}.es-valu-band.valu-installments .valu-logo,.es-valu-band.valu-installments .es-pay-logo{display:block;width:96px;height:52px;margin:0;object-fit:contain;background:#fff;border:1px solid #e6e1d6;border-radius:10px;padding:6px 10px;box-sizing:border-box;transition:transform .2s ease,box-shadow .2s ease}.es-valu-band.valu-installments .valu-logo:hover,.es-valu-band.valu-installments .es-pay-logo:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.08)}.es-valu-band.valu-installments .es-pay-logo--nbe{object-fit:cover;padding:0}.es-valu-band.valu-installments .es-pay-logo--tru{object-fit:cover;padding:0;border-color:#2b3593}@media(max-width:749px){.es-valu-band.valu-installments{gap:10px}.es-valu-band.valu-installments .valu-logo,.es-valu-band.valu-installments .es-pay-logo{width:74px;height:42px;padding:4px 7px}}</style>
 
 {% schema %}
 {"name": "Installments Band", "settings": [{"type": "text", "id": "title", "label": "Text", "default": "Pay in easy monthly installments"}, {"type": "image_picker", "id": "logo", "label": "Logo"}], "presets": [{"name": "Installments Band"}]}

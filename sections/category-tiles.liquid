@@ -1,134 +1,40 @@
-<div class="shopify-section index-section" id="shopify-section-template--28528413671738__category_tiles"><style data-shopify="">
-#shopify-section-template--28528413671738__category_tiles .collection-item:after,
-#shopify-section-template--28528413671738__category_tiles .collection-item:hover:after { opacity: 0 !important; }
+<div class="shopify-section index-section"><style data-shopify="">
+#shopify-section-{{ section.id }} .collection-item:after,
+#shopify-section-{{ section.id }} .collection-item:hover:after { opacity: 0 !important; }
+@media only screen and (max-width: 768px) {
+  #shopify-section-{{ section.id }} .jw-mobile-carousel { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; gap: 12px; margin: 0 !important; padding: 0 0 12px !important; scrollbar-width: none; }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} .jw-mobile-carousel > .grid__item { flex: 0 0 62%; width: 62%; max-width: 62%; margin: 0 !important; padding: 0 !important; scroll-snap-align: start; }
+}
 </style>
 <div class="page-width"><div class="section-header">
-<h2 class="section-header__title h2">Shop by Category</h2>
-</div><div class="grid grid--uniform grid--no-gutters"><div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/hand-chains"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--collection_fJBzgK {
-            object-position: center center;
-          }
-        </style>
+<h2 class="section-header__title h2">{{ section.settings.title | escape }}</h2>
+</div><div class="grid grid--uniform grid--no-gutters jw-mobile-carousel">
+{%- assign tile_handles = section.settings.handles | split: ',' -%}
+{%- assign tile_labels = section.settings.labels | split: ',' -%}
+{%- assign tile_links = section.settings.links | split: ',' -%}
+{%- for raw_handle in tile_handles -%}
+{%- assign tile_handle = raw_handle | strip -%}
+{%- assign tile_collection = collections[tile_handle] -%}
+{%- assign tile_image = tile_collection.image -%}
+{%- assign pick = section.settings.image_index | plus: 0 -%}
+{%- if tile_image == blank -%}{%- assign tile_image = tile_collection.products[pick].featured_image | default: tile_collection.products.first.featured_image -%}{%- endif -%}
+{%- assign tile_label = tile_labels[forloop.index0] | strip | default: tile_collection.title -%}
+{%- assign tile_link = tile_links[forloop.index0] | strip | default: tile_collection.url -%}
+<div class="grid__item small--one-half {{ section.settings.column_class }}">
+<a class="collection-item collection-item--overlaid" data-aos="row-of-4" href="{{ tile_link }}"><div class="collection-image collection-image--square image-wrap">
 <image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Hand Chains" class="collection-image--collection_fJBzgK image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_6911.jpg' | asset_url }}" srcset="{{ 'IMG_6911.jpg' | asset_url }} 360w, {{ 'IMG_6911.jpg' | asset_url }} 540w, {{ 'IMG_6911.jpg' | asset_url }} 720w, {{ 'IMG_6911.jpg' | asset_url }} 900w, {{ 'IMG_6911.jpg' | asset_url }} 1080w" width="1080"/>
+{%- if tile_image != blank -%}{{ tile_image | image_url: width: 1080 | image_tag: class: 'image-element', loading: 'lazy', sizes: '(min-width: 769px) 33vw, 50vw', widths: '360, 540, 720, 1080', alt: tile_label }}{%- endif -%}
 </image-element>
 </div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Hand Chains
-      </span>
+<span>{{ tile_label | escape }}</span>
 </span>
 </a>
 </div>
-<div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/necklaces"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--c_necklaces {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara fine gold necklaces &amp; pendants" class="collection-image--c_necklaces image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_8148.jpg' | asset_url }}" srcset="{{ 'IMG_8148.jpg' | asset_url }} 360w, {{ 'IMG_8148.jpg' | asset_url }} 540w, {{ 'IMG_8148.jpg' | asset_url }} 720w, {{ 'IMG_8148.jpg' | asset_url }} 900w, {{ 'IMG_8148.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Necklaces &amp; Pendants
-      </span>
-</span>
-</a>
+{%- endfor -%}
+</div></div>
 </div>
-<div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/rings"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--c_rings {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara 18K gold rings" class="collection-image--c_rings image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_8144.jpg' | asset_url }}" srcset="{{ 'IMG_8144.jpg' | asset_url }} 360w, {{ 'IMG_8144.jpg' | asset_url }} 540w, {{ 'IMG_8144.jpg' | asset_url }} 720w, {{ 'IMG_8144.jpg' | asset_url }} 900w, {{ 'IMG_8144.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Rings
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/earrings"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--c_earrings {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara gold earrings" class="collection-image--c_earrings image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_8143.jpg' | asset_url }}" srcset="{{ 'IMG_8143.jpg' | asset_url }} 360w, {{ 'IMG_8143.jpg' | asset_url }} 540w, {{ 'IMG_8143.jpg' | asset_url }} 720w, {{ 'IMG_8143.jpg' | asset_url }} 900w, {{ 'IMG_8143.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Earrings
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/bracelet"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--c_bracelet {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara gold bracelets" class="collection-image--c_bracelet image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_8147.jpg' | asset_url }}" srcset="{{ 'IMG_8147.jpg' | asset_url }} 360w, {{ 'IMG_8147.jpg' | asset_url }} 540w, {{ 'IMG_8147.jpg' | asset_url }} 720w, {{ 'IMG_8147.jpg' | asset_url }} 900w, {{ 'IMG_8147.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Bracelets
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/bangle"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--c_bangle {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara diamond &amp; gemstone bangles" class="collection-image--c_bangle image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_8145.jpg' | asset_url }}" srcset="{{ 'IMG_8145.jpg' | asset_url }} 360w, {{ 'IMG_8145.jpg' | asset_url }} 540w, {{ 'IMG_8145.jpg' | asset_url }} 720w, {{ 'IMG_8145.jpg' | asset_url }} 900w, {{ 'IMG_8145.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Bangles
-      </span>
-</span>
-</a>
-</div>
-<div class="grid__item small--one-half medium-up--one-third">
-<a class="collection-item collection-item--overlaid" data-aos="row-of-3" href="/collections/piercing"><div class="collection-image collection-image--square image-wrap">
-<style data-shopify="">
-          .collection-image--c_piercing {
-            object-position: center center;
-          }
-        </style>
-<image-element data-aos="image-fade-in" data-aos-offset="150">
-<img alt="Jawhara piercing studs" class="collection-image--c_piercing image-element" height="1080.0" loading="eager" sizes="(min-width: 769px) 33vw, 50vw" src="{{ 'IMG_8142.jpg' | asset_url }}" srcset="{{ 'IMG_8142.jpg' | asset_url }} 360w, {{ 'IMG_8142.jpg' | asset_url }} 540w, {{ 'IMG_8142.jpg' | asset_url }} 720w, {{ 'IMG_8142.jpg' | asset_url }} 900w, {{ 'IMG_8142.jpg' | asset_url }} 1080w" width="1080"/>
-</image-element>
-</div><span class="collection-item__title collection-item__title--overlaid collection-item__title--body collection-item__title--bottom-left">
-<span>
-        Piercing
-      </span>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
+
 {% schema %}
-{
-  "name": "Category Tiles",
-  "settings": []
-}
+{"name": "Category Tiles", "settings": [{"type": "text", "id": "title", "label": "Heading", "default": "Shop by Category"}, {"type": "text", "id": "handles", "label": "Collection handles (comma separated)", "default": "rings,necklaces,bracelets-bangles,sets"}, {"type": "text", "id": "labels", "label": "Labels (comma separated, optional)"}, {"type": "text", "id": "links", "label": "Links (comma separated, optional)"}, {"type": "text", "id": "column_class", "label": "Column class", "default": "medium-up--one-quarter"}, {"type": "range", "id": "image_index", "label": "Product image to use", "min": 0, "max": 10, "step": 1, "default": 0}]}
 {% endschema %}

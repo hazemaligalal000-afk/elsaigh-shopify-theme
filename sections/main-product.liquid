@@ -41,27 +41,62 @@
 {%- if section.settings.show_valu -%}
 <div class="product-block"><div class="valu-installments es-valu-band"><div class="valu-title">{{ section.settings.valu_text | escape }}</div><img class="valu-logo" src="{{ 'valuegypt_logo.jpg' | asset_url }}" alt="valU" width="75" height="75" loading="lazy"></div></div>
 {%- endif -%}
+{%- liquid
+  assign mf = product.metafields.custom
+  assign metal = mf.metal_colour.value | default: mf.metal_color.value
+  if metal == blank
+    for option in product.options_with_values
+      assign oname = option.name | downcase
+      if oname == 'color' or oname == 'colour' or oname == 'metal' or oname == 'metal colour'
+        assign metal = option.selected_value
+      endif
+    endfor
+  endif
+  if metal == blank
+    assign metal = section.settings.default_metal
+  endif
+  assign gold_w = mf.gold_weight.value
+  if gold_w == blank and current_variant.weight > 0
+    assign gold_w = current_variant.weight | divided_by: 1.0 | append: ' g'
+  endif
+  assign karat = mf.karat.value | default: section.settings.default_karat
+  assign stone = mf.stone.value
+  assign diamond_w = mf.diamond_weight.value
+-%}
 <div class="product-block">
 <div class="es-specs">
 <h4>Specifications</h4>
 <table><tbody>
-{%- if product.type != blank -%}<tr><td>Category</td><td>{{ product.type | escape }}</td></tr>{%- endif -%}
-<tr><td>Brand</td><td>{{ product.vendor | escape }}</td></tr>
-{%- for option in product.options_with_values -%}{%- unless option.name == 'Title' -%}<tr><td>{{ option.name | escape }}</td><td>{{ option.selected_value | escape }}</td></tr>{%- endunless -%}{%- endfor -%}
+{%- if metal != blank -%}<tr><td>Metal colour</td><td>{{ metal | escape }}</td></tr>{%- endif -%}
+{%- if karat != blank -%}<tr><td>Karat</td><td>{{ karat | escape }}</td></tr>{%- endif -%}
+{%- if gold_w != blank -%}<tr><td>Gold weight</td><td>{{ gold_w | escape }}</td></tr>{%- endif -%}
+{%- if stone != blank -%}<tr><td>Stone</td><td>{{ stone | escape }}</td></tr>{%- endif -%}
+{%- if diamond_w != blank -%}<tr><td>Diamond weight</td><td>{{ diamond_w | escape }}</td></tr>{%- endif -%}
 {%- if current_variant.sku != blank -%}<tr><td>Style number</td><td>{{ current_variant.sku | escape }}</td></tr>{%- endif -%}
 </tbody></table>
 </div>
 </div>
 {%- form 'product', product, class: 'product-single__form', id: 'ProductForm-main' -%}
-{%- unless product.has_only_default_variant -%}
-<div class="product-block">
-<label class="variant__label" for="es-variant">Options</label>
-<select id="es-variant" class="es-variant-select" onchange="window.location.search='variant='+this.value">
-{%- for variant in product.variants -%}<option value="{{ variant.id }}"{% if variant == current_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}</option>{%- endfor -%}
-</select>
+{%- if product.has_only_default_variant -%}
+{%- if metal != blank -%}
+<div class="product-block es-options">
+<span class="variant__label">Color</span>
+<div class="es-swatches"><span class="es-swatch is-active">{{ metal | split: ' ' | first | escape }}</span></div>
 </div>
-{%- endunless -%}
-<input type="hidden" name="id" value="{{ current_variant.id }}">
+{%- endif -%}
+{%- else -%}
+{%- for option in product.options_with_values -%}
+<div class="product-block es-options" data-es-option="{{ forloop.index0 }}">
+<span class="variant__label">{{ option.name | escape }}</span>
+<div class="es-swatches">
+{%- for value in option.values -%}<button type="button" class="es-swatch{% if option.selected_value == value %} is-active{% endif %}" data-es-value="{{ value | escape }}">{{ value | escape }}</button>{%- endfor -%}
+</div>
+</div>
+{%- endfor -%}
+<script type="application/json" id="EsVariants-{{ section.id }}">{{ product.variants | json }}</script>
+{%- endif -%}
+<input type="hidden" name="id" value="{{ current_variant.id }}" class="es-variant-id">
+<input type="hidden" name="return_to" value="" class="es-return-to">
 <div class="product-block">
 <div class="product__quantity">
 <label class="variant__label" for="es-qty">Quantity</label>
@@ -70,9 +105,16 @@
 </div>
 <div class="product-block">
 <button type="submit" name="add" class="btn btn--secondary btn--full es-add-to-cart"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
-<div class="es-buy-now">{{ form | payment_button }}</div>
+{%- if current_variant.available -%}<button type="submit" name="add" class="es-buy-it-now" data-es-buy-now>Buy it now</button>{%- endif -%}
 </div>
 {%- endform -%}
+{%- if current_variant.available -%}
+{%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity <= section.settings.low_stock and current_variant.inventory_quantity > 0 -%}
+<div class="es-stock es-stock--low"><span class="es-stock__dot"></span>Low stock - {{ current_variant.inventory_quantity }} {% if current_variant.inventory_quantity == 1 %}item{% else %}items{% endif %} left</div>
+{%- else -%}
+<div class="es-stock es-stock--in"><span class="es-stock__dot"></span>In stock, ready to ship</div>
+{%- endif -%}
+{%- endif -%}
 {%- if section.settings.point_1 != blank or section.settings.point_2 != blank or section.settings.point_3 != blank -%}
 <div class="product-block product-block--sales-point">
 <ul class="es-points">
@@ -83,11 +125,16 @@
 </div>
 {%- endif -%}
 {%- if section.settings.note != blank -%}
-<div class="product-block"><div class="es-note"><strong>{{ section.settings.note_title | escape }}</strong><div class="rte">{{ section.settings.note }}</div></div></div>
+<div class="product-block"><div class="es-note"><strong>&#128204; {{ section.settings.note_title | escape }}</strong><div class="rte">{{ section.settings.note }}</div></div></div>
 {%- endif -%}
 {%- if product.description != blank -%}
 <div class="product-block"><div class="rte es-description">{{ product.description }}</div></div>
 {%- endif -%}
+<div class="product-block es-accordions">
+{%- if section.settings.shipping_text != blank -%}<details class="es-acc"><summary>Shipping &amp; delivery</summary><div class="rte">{{ section.settings.shipping_text }}</div></details>{%- endif -%}
+{%- if section.settings.care_text != blank -%}<details class="es-acc"><summary>Jewellery care</summary><div class="rte">{{ section.settings.care_text }}</div></details>{%- endif -%}
+{%- if section.settings.whatsapp != blank -%}<a class="es-whatsapp" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' }}?text={{ 'Hello, I am interested in: ' | append: product.title | append: ' ' | append: shop.url | append: product.url | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Ask about this piece on WhatsApp</a>{%- endif -%}
+</div>
 </div>
 </div>
 </div>
@@ -113,7 +160,9 @@
 {%- endif -%}
 {%- endfor -%}
 </div>
-</div></div>{%- endif -%}<style>
+</div></div>
+{%- endif -%}
+<style>
 .es-product { padding-top: 30px; padding-bottom: 40px; }
 .es-gallery__main { position: relative; background: #f6f1eb; }
 .es-gallery__img { display: none; width: 100%; height: auto; }
@@ -143,18 +192,34 @@
 .es-specs td { padding: 7px 0; border-bottom: 1px solid #e6e6e6; font-size: 15px; width: 50%; }
 .es-specs td:first-child { color: #8a8a8a; }
 .es-product .variant__label { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
-.es-variant-select { min-width: 220px; padding: 10px; }
 .es-qty { display: inline-flex; align-items: center; border: 1px solid #e0e0e0; }
 .es-qty__btn { width: 30px; height: 32px; border: 0; background: none; cursor: pointer; font-size: 16px; }
 .es-qty__num { width: 36px; height: 32px; border: 0; text-align: center; -moz-appearance: textfield; padding: 0; }
 .es-qty__num::-webkit-inner-spin-button, .es-qty__num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 html body .es-product .btn.es-add-to-cart { display: block; width: 100%; background: #fff !important; color: #000 !important; border: 1px solid #000 !important; border-radius: 30px; padding: 12px 20px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 10px; cursor: pointer; }
-.es-buy-now .shopify-payment-button__button--unbranded { background: #000 !important; color: #fff !important; border-radius: 30px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: .2em !important; text-transform: uppercase; padding: 13px 20px !important; }
-.es-buy-now .shopify-payment-button__more-options { display: none; }
+.es-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.es-swatch { display: inline-block; min-width: 60px; padding: 8px 14px; border: 1px solid #d9d9d9; background: #fff; font-size: 15px; text-align: center; cursor: pointer; color: #000; }
+.es-swatch.is-active { border: 2px solid #000; padding: 7px 13px; }
+.es-buy-it-now { display: block; width: 100%; background: #000; color: #fff; border: 1px solid #000; border-radius: 30px; padding: 13px 20px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.es-stock { display: flex; align-items: center; gap: 12px; font-size: 16px; margin: -5px 0 22px; }
+.es-stock__dot { width: 9px; height: 9px; border-radius: 50%; background: #3aa657; box-shadow: 0 0 0 3px rgba(58,166,87,.15); }
+.es-stock--low .es-stock__dot { background: #f0a92b; box-shadow: 0 0 0 3px rgba(240,169,43,.18); animation: esPulse 1.6s infinite; }
+@keyframes esPulse { 50% { box-shadow: 0 0 0 6px rgba(240,169,43,0); } }
 .es-points { list-style: none; margin: 0; padding: 0; }
 .es-points li { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 16px; }
-.es-note { background: #f9f9f9; border: 1px solid #ececec; padding: 16px; font-size: 14px; }
+.es-note { background: #f9f9f9; border: 1px solid #ececec; padding: 16px; }
+.es-note strong { font-size: 13px; }
+.es-note .rte { font-size: 13px; line-height: 1.7; }
 .es-note .rte p { margin: 8px 0 0; }
+.es-acc { border-top: 1px solid #e6e6e6; }
+.es-acc:last-of-type { border-bottom: 1px solid #e6e6e6; }
+.es-acc summary { list-style: none; cursor: pointer; padding: 14px 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; }
+.es-acc summary::-webkit-details-marker { display: none; }
+.es-acc summary:after { content: "+"; font-size: 18px; font-weight: 400; }
+.es-acc[open] summary:after { content: "-"; }
+.es-acc .rte { padding: 0 0 14px; font-size: 14px; }
+.es-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; padding: 11px; border: 1px solid #e6e6e6; border-radius: 30px; font-size: 14px; color: inherit; text-decoration: none; }
+.es-whatsapp:hover { border-color: #000; }
 .es-related { padding-top: 40px; padding-bottom: 40px; }
 .es-related .grid-product__meta { text-align: center; padding-top: 10px; }
 @media (max-width: 768px) { .es-product .product-single__meta { padding-left: 0; margin-top: 20px; } .es-product .product-single__title { font-size: 28px; } }
@@ -168,6 +233,13 @@ btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset
 var cur = 0, startX = null, main = root.querySelector('.es-gallery__main');
 if (main) { main.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true}); main.addEventListener('touchend', function(e){ if (startX === null) return; var dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 40) { cur = (cur + (dx < 0 ? 1 : -1) + imgs.length) % imgs.length; show(cur); } startX = null; }); }
 root.querySelectorAll('[data-es-qty]').forEach(function(b){ b.addEventListener('click', function(){ var n = root.querySelector('.es-qty__num'); n.value = Math.max(1, (parseInt(n.value, 10) || 1) + parseInt(b.dataset.esQty, 10)); }); });
+var buy = root.querySelector('[data-es-buy-now]'); if (buy) buy.addEventListener('click', function(){ root.querySelector('.es-return-to').value = '/checkout'; });
+var vj = document.getElementById('EsVariants-{{ section.id }}');
+if (vj) { var variants = JSON.parse(vj.textContent); var groups = root.querySelectorAll('[data-es-option]');
+groups.forEach(function(g){ g.querySelectorAll('.es-swatch').forEach(function(b){ b.addEventListener('click', function(){ g.querySelectorAll('.es-swatch').forEach(function(x){ x.classList.remove('is-active'); }); b.classList.add('is-active');
+var sel = []; groups.forEach(function(gg){ var a = gg.querySelector('.es-swatch.is-active'); sel.push(a ? a.dataset.esValue : null); });
+var v = variants.find(function(v){ return v.options.every(function(o, i){ return o == sel[i]; }); });
+if (v) { var u = new URL(window.location.href); u.searchParams.set('variant', v.id); window.location.href = u.toString(); } }); }); }); }
 })();
 </script>
 {% schema %}
@@ -175,11 +247,17 @@ root.querySelectorAll('[data-es-qty]').forEach(function(b){ b.addEventListener('
 {"type": "richtext", "id": "policy_text", "label": "Text under price", "default": "<p>Shipping calculated at checkout.</p>"},
 {"type": "checkbox", "id": "show_valu", "label": "Show valU installments", "default": true},
 {"type": "text", "id": "valu_text", "label": "Installments text", "default": "Pay in easy monthly installments"},
-{"type": "text", "id": "point_1", "label": "Point 1"},
+{"type": "text", "id": "default_metal", "label": "Default metal colour", "default": "Yellow Gold"},
+{"type": "text", "id": "default_karat", "label": "Default karat", "default": "18K"},
+{"type": "range", "id": "low_stock", "label": "Low stock threshold", "min": 1, "max": 10, "step": 1, "default": 3},
+{"type": "text", "id": "point_1", "label": "Point 1", "default": "Egyptian hallmarked 18K gold"},
 {"type": "text", "id": "point_2", "label": "Point 2", "default": "Delivery in Cairo & Giza take 1-3 days"},
 {"type": "text", "id": "point_3", "label": "Point 3", "default": "Delivery in Alex take 3-5 days"},
 {"type": "text", "id": "note_title", "label": "Note title", "default": "Kindly Note"},
-{"type": "richtext", "id": "note", "label": "Note text"},
+{"type": "richtext", "id": "note", "label": "Note text", "default": "<p>• Inspection upon delivery is not available.<br>• Exchanges and returns are accepted at our branch only.</p>"},
+{"type": "richtext", "id": "shipping_text", "label": "Shipping & delivery text", "default": "<p>Delivery in Cairo & Giza takes 1-3 days and Alexandria 3-5 days. Shipping cost is calculated at checkout.</p>"},
+{"type": "richtext", "id": "care_text", "label": "Jewellery care text", "default": "<p>Keep your pieces away from perfume, water and chemicals. Store each piece separately in its box and wipe gently with a soft dry cloth.</p>"},
+{"type": "text", "id": "whatsapp", "label": "WhatsApp number (e.g. 201000000000)"},
 {"type": "text", "id": "related_title", "label": "Related products heading", "default": "You may also like"},
 {"type": "text", "id": "related_handle", "label": "Fallback related collection handle", "default": "all"}
 ]}

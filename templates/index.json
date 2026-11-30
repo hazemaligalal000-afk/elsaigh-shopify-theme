@@ -1,12 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_carousel": {
       "type": "hero-carousel",
       "settings": {}
     },
+    "installments_band": {
+      "type": "installments-band",
+      "settings": {}
+    },
     "category_tiles": {
       "type": "category-tiles",
-      "settings": {}
+      "settings": {
+        "column_class": "medium-up--one-third"
+      }
     },
     "featured_collection": {
       "type": "featured-collection",
@@ -39,6 +54,7 @@
   },
   "order": [
     "hero_carousel",
+    "installments_band",
     "category_tiles",
     "featured_collection",
     "new_arrivals",

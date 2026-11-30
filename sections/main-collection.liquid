@@ -1,0 +1,72 @@
+{%- paginate collection.products by 24 -%}
+<div class="es-collection page-width">
+<header class="es-collection__header">
+<nav class="breadcrumb" aria-label="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ routes.collections_url }}">Collections</a> <span aria-hidden="true">/</span></nav>
+<h1 class="section-header__title es-collection__title">{{ collection.title | escape }}</h1>
+{%- if collection.description != blank -%}<div class="rte es-collection__desc">{{ collection.description }}</div>{%- endif -%}
+</header>
+<div class="es-collection__toolbar">
+<span class="es-collection__spacer"></span>
+<span class="es-collection__count">{{ collection.products_count }} products</span>
+<label class="visually-hidden" for="es-sort">Sort</label>
+<select id="es-sort" class="es-collection__sort">
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
+</select>
+</div>
+<div class="grid grid--uniform es-collection__grid">
+{%- for product in collection.products -%}
+<div class="grid__item grid-product small--one-half medium-up--one-quarter">
+<div class="grid-product__content">{%- if product.compare_at_price > product.price -%}<div class="grid-product__tag grid-product__tag--sale">Sale</div>{%- endif -%}<div class="grid__item-image-wrapper">
+<div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
+{%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 900 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.title }}{%- endif -%}
+</div>{%- if product.images.size > 1 -%}<div class="grid-product__secondary-image small--hide">{{ product.images[1] | image_url: width: 900 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.title }}</div>{%- endif -%}</div>
+<a class="grid-product__link" href="{{ product.url | within: collection }}">
+<div class="grid-product__meta">
+<div class="grid-product__title grid-product__title--body">{{ product.title | escape }}</div>
+<div class="grid-product__price">{%- if product.compare_at_price > product.price -%}<span class="grid-product__price--original">{{ product.compare_at_price | money }}</span> {%- endif -%}{{ product.price | money }}</div>
+</div>
+</a>
+</div>
+</div>
+</div>
+{%- else -%}
+<p class="es-collection__empty">No products found.</p>
+{%- endfor -%}
+</div>
+{%- if paginate.pages > 1 -%}
+<nav class="es-pagination" aria-label="Pagination">
+{%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&larr;</a>{%- endif -%}
+{%- for part in paginate.parts -%}{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span{% if part.title == paginate.current_page %} class="is-current"{% endif %}>{{ part.title }}</span>{%- endif -%}{%- endfor -%}
+{%- if paginate.next -%}<a href="{{ paginate.next.url }}">&rarr;</a>{%- endif -%}
+</nav>
+{%- endif -%}
+</div>
+{%- endpaginate -%}
+<style>
+.es-collection { padding-top: 30px; padding-bottom: 50px; }
+.es-collection__header { text-align: center; margin-bottom: 25px; }
+.es-collection .breadcrumb { font-size: 15px; margin-bottom: 10px; }
+.es-collection .breadcrumb a { color: inherit; text-decoration: none; }
+.es-collection__title { font-size: 38px; font-weight: 700; text-transform: uppercase; margin: 0; }
+.es-collection__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.es-collection__spacer { flex: 1; }
+.es-collection__count { flex: 1; text-align: center; font-size: 15px; }
+.es-collection__sort { flex: 0 0 auto; min-width: 200px; padding: 8px 10px; border: 1px solid #e0e0e0; background: #fff; font-size: 14px; }
+.es-collection .grid-product__meta { text-align: center; padding-top: 10px; }
+.es-collection .grid-product__secondary-image { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.es-collection .grid-product__secondary-image img { width: 100%; height: 100%; object-fit: cover; }
+.es-collection .grid-product__image-mask { position: relative; }
+.es-collection .grid-product__content:hover .grid-product__secondary-image { opacity: 1; }
+.es-collection .grid-product__price--original { text-decoration: line-through; margin-right: 6px; }
+.es-pagination { display: flex; justify-content: center; gap: 14px; margin-top: 30px; }
+.es-pagination a { color: inherit; }
+.es-pagination .is-current { font-weight: 700; text-decoration: underline; }
+@media (max-width: 768px) { .es-collection__title { font-size: 28px; } .es-collection__spacer { display: none; } .es-collection__count { text-align: left; } .es-collection__sort { min-width: 0; } }
+</style>
+<script>
+(function(){ var s = document.getElementById('es-sort'); if (!s) return; s.addEventListener('change', function(){ var u = new URL(window.location.href); u.searchParams.set('sort_by', s.value); u.searchParams.delete('page'); window.location.href = u.toString(); }); })();
+</script>
+{% schema %}
+{"name": "Collection page", "settings": []}
+{% endschema %}

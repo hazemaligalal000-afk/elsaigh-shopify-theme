@@ -1,0 +1,17 @@
+<div class="valu-installments">
+<div class="valu-title">{{ section.settings.title | escape }}</div>
+{%- if section.settings.logo != blank -%}
+{{ section.settings.logo | image_url: width: 150 | image_tag: class: 'valu-logo', width: 75, height: 75, alt: 'valU' }}
+{%- else -%}
+<img class="valu-logo" src="{{ 'valuegypt_logo.jpg' | asset_url }}" alt="valU" width="75" height="75" loading="lazy">
+{%- endif -%}
+</div>
+<style>
+.valu-installments { width: 100%; text-align: center; padding: 18px 0 22px; }
+.valu-installments .valu-title { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+.valu-installments .valu-logo { display: block; margin: 0 auto; width: 75px; height: 75px; object-fit: contain; }
+</style>
+
+{% schema %}
+{"name": "Installments Band", "settings": [{"type": "text", "id": "title", "label": "Text", "default": "Pay in easy monthly installments"}, {"type": "image_picker", "id": "logo", "label": "Logo"}], "presets": [{"name": "Installments Band"}]}
+{% endschema %}

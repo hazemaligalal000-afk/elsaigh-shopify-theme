@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "show_title": true,
         "content_width": 1000,
@@ -27,9 +28,9 @@
             "form_id": "1312737",
             "text_color": "#202020",
             "button_background_color": "#202020",
-            "button_label_color": "#E6C77A",
-            "links_color": "#B8892E",
-            "errors_color": "#E02229",
+            "button_label_color": "#e6c77a",
+            "links_color": "#b8892e",
+            "errors_color": "#e02229",
             "text_alignment": "center",
             "form_alignment": "center",
             "padding_top": 40,
@@ -41,6 +42,10 @@
       },
       "block_order": [
         "forms_inline_df6Xx3"
+      ],
+      "custom_css": [
+        ".shopify-app-block{background:linear-gradient(#0d0d0d 0 190px,#f7f1e6 190px);padding:44px 14px 60px}",
+        ".shopify-app-block>div{max-width:580px;margin:0 auto;background:#fff;border-top:3px solid #c9a24a;border-radius:18px;box-shadow:0 18px 45px rgba(0,0,0,.18);padding:14px 8px}"
       ],
       "settings": {}
     }

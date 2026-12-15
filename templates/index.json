@@ -16,11 +16,15 @@
     "category_tiles": {
       "type": "category-tiles",
       "custom_css": [
-        "a.collection-item[href$=\"/collections/rings\"] img {width: 100% !important; height: 100% !important; max-width: 100% !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; }"
+        "a.collection-item[href$=\"/collections/rings\"] img {width: 100% !important; height: 100% !important; max-width: 100% !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;}",
+        "a.collection-item[href$=\"/collections/wedding-rings\"] .collection-item__title {display: none !important; }",
+        "a.collection-item[href$=\"/collections/wedding-rings\"] img {transition: transform 0.6s; }",
+        "a.collection-item[href$=\"/collections/wedding-rings\"]:hover img {transform: scale(1.04); }",
+        "@media (min-width: 769px) {.grid__item {}}"
       ],
       "settings": {
         "title": "Shop by Category",
-        "handles": "rings,necklaces,bracelets-bangles,sets",
+        "handles": "wedding-rings,rings,necklaces,bracelets-bangles,sets",
         "labels": "",
         "links": "",
         "column_class": "medium-up--one-third",

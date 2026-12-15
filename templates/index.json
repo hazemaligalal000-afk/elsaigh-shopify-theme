@@ -13,38 +13,68 @@
       "type": "hero-carousel",
       "settings": {}
     },
-    "installments_band": {
-      "type": "installments-band",
-      "settings": {}
-    },
     "category_tiles": {
       "type": "category-tiles",
       "settings": {
-        "column_class": "medium-up--one-third"
+        "title": "Shop by Category",
+        "handles": "rings,necklaces,bracelets-bangles,sets",
+        "labels": "",
+        "links": "",
+        "column_class": "medium-up--one-third",
+        "image_index": 0
       }
     },
     "featured_collection": {
       "type": "featured-collection",
-      "settings": {}
+      "settings": {
+        "title": "Best Seller",
+        "collection_handle": "all",
+        "limit": 4,
+        "reverse": false,
+        "view_all_label": "View all"
+      }
     },
     "new_arrivals": {
       "type": "new-arrivals",
-      "settings": {}
+      "settings": {
+        "title": "New Arrivals",
+        "collection_handle": "all",
+        "limit": 4,
+        "reverse": true,
+        "view_all_label": "View all"
+      }
     },
     "story_tiles": {
       "type": "story-tiles",
       "settings": {
+        "title": "Our Collections",
         "handles": "butterfly,blossom,golden-beads,links-chains,sparkle,colors,textured-gold",
+        "labels": "",
+        "links": "",
+        "column_class": "medium-up--one-quarter",
         "image_index": 0
       }
     },
     "diamond_feature": {
       "type": "diamond-feature",
-      "settings": {}
+      "settings": {
+        "title": "Our Sets",
+        "collection_handle": "sets",
+        "limit": 4,
+        "reverse": false,
+        "view_all_label": "View all"
+      }
     },
     "featured_collections_grid": {
       "type": "featured-collections-grid",
-      "settings": {}
+      "settings": {
+        "title": "Shop by Price",
+        "handles": "rings,bracelets-bangles,necklaces,sets",
+        "labels": "Under EGP 10000,EGP 10000 – 20000,EGP 20000 – 35000,EGP 35000 & Above",
+        "links": "/collections/all?filter.v.price.lte=10000,/collections/all?filter.v.price.gte=10000&filter.v.price.lte=20000,/collections/all?filter.v.price.gte=20000&filter.v.price.lte=35000,/collections/all?filter.v.price.gte=35000",
+        "column_class": "medium-up--one-quarter",
+        "image_index": 1
+      }
     },
     "positioning": {
       "type": "positioning",
@@ -57,7 +87,6 @@
   },
   "order": [
     "hero_carousel",
-    "installments_band",
     "category_tiles",
     "featured_collection",
     "new_arrivals",

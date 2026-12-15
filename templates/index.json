@@ -25,6 +25,40 @@
         "image_index": 0
       }
     },
+    "customize_showcase_X6Ja3R": {
+      "type": "customize-showcase",
+      "blocks": {
+        "option_4MnxJD": {
+          "type": "option",
+          "settings": {
+            "title": "Gold",
+            "icon": "gold",
+            "link": ""
+          }
+        },
+        "option_kRVVHW": {
+          "type": "option",
+          "settings": {
+            "title": "Diamond",
+            "icon": "diamond",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "option_4MnxJD",
+        "option_kRVVHW"
+      ],
+      "name": "Customize showcase",
+      "settings": {
+        "image": "shopify://shop_images/Customize.jpg",
+        "heading": "Customize",
+        "tagline": "We can craft <em>any design</em> for you",
+        "text": "Share your idea — a name, a sketch or a photo — and our artisans will bring it to life in 18K gold or diamonds.",
+        "button_label": "Start your design",
+        "button_link": ""
+      }
+    },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
@@ -89,6 +123,7 @@
   "order": [
     "hero_carousel",
     "category_tiles",
+    "customize_showcase_X6Ja3R",
     "featured_collection",
     "new_arrivals",
     "story_tiles",

@@ -61,6 +61,7 @@
   endif
   assign stone = mf.stone.value
   assign diamond_w = mf.diamond_weight.value
+  assign making = mf.making_charge.value
 -%}
 <div class="es-specs">
 <p class="es-label">{{ 'es.specs' | t }}</p>
@@ -68,6 +69,7 @@
 {%- if metal != blank -%}<div><dt>{{ 'es.metal_color' | t }}</dt><dd>{{ metal | escape }}</dd></div>{%- endif -%}
 {%- if karat != blank -%}<div><dt>{{ 'es.karat' | t }}</dt><dd>{{ karat | escape }}</dd></div>{%- endif -%}
 {%- if gold_w != blank -%}<div><dt>{{ 'es.gold_weight' | t }}</dt><dd>{{ gold_w | escape }}</dd></div>{%- endif -%}
+{%- if making != blank -%}<div><dt>{{ 'es.making_charge' | t }}</dt><dd>{{ making | escape }}</dd></div>{%- endif -%}
 {%- if stone != blank -%}<div><dt>{{ 'es.stones' | t }}</dt><dd>{{ stone | escape }}</dd></div>{%- endif -%}
 {%- if diamond_w != blank -%}<div><dt>{{ 'es.diamond_weight' | t }}</dt><dd>{{ diamond_w | escape }}</dd></div>{%- endif -%}
 {%- if current_variant.sku != blank -%}<div><dt>{{ 'es.model_number' | t }}</dt><dd dir="ltr">{{ current_variant.sku | escape }}</dd></div>{%- endif -%}

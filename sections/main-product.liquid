@@ -1,43 +1,41 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
-<div class="page-content page-content--product es-product" id="ProductSection-{{ section.id }}">
-<div class="page-width">
-<div class="grid grid--product-images--partial">
-<div class="grid__item medium-up--one-half product-single__sticky">
+<div class="es-pdp" id="ProductSection-{{ section.id }}">
+<div class="es-pdp__wrap">
+<div class="es-pdp__grid">
+<div class="es-pdp__media">
 <div class="es-gallery" data-es-gallery>
 <div class="es-gallery__main">
 {%- for image in product.images -%}
-<img class="es-gallery__img{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" src="{{ image | image_url: width: 1400 }}" srcset="{{ image | image_url: width: 700 }} 700w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1400 }} 1400w" sizes="(min-width: 769px) 50vw, 100vw" alt="{{ image.alt | default: product.title | escape }}" width="{{ image.width }}" height="{{ image.height }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+<img class="es-gallery__img{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" src="{{ image | image_url: width: 1400 }}" srcset="{{ image | image_url: width: 700 }} 700w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1400 }} 1400w" sizes="(min-width: 990px) 50vw, 100vw" alt="{{ image.alt | default: product.title | escape }}" width="{{ image.width }}" height="{{ image.height }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
 {%- endfor -%}
+{%- if product.images.size > 1 -%}<span class="es-gallery__count" aria-hidden="true"><b data-es-cur>1</b> / {{ product.images.size }}</span>{%- endif -%}
+{%- if current_variant.compare_at_price > current_variant.price -%}<span class="es-gallery__badge">{{ 'es.sale_price' | t }}</span>{%- endif -%}
 </div>
 {%- if product.images.size > 1 -%}
-<div class="es-gallery__thumbs small--hide">
+<div class="es-gallery__thumbs">
 {%- for image in product.images -%}
-<button type="button" class="es-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="100" loading="lazy"></button>
+<button type="button" class="es-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 200 }}" alt="" width="100" height="125" loading="lazy"></button>
 {%- endfor -%}
 </div>
-<div class="es-gallery__dots medium-up--hide">
-{%- for image in product.images -%}<button type="button" class="es-gallery__dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ forloop.index }}"></button>{%- endfor -%}
-</div>
 {%- endif -%}
 </div>
 </div>
-<div class="grid__item medium-up--one-half">
-<div class="product-single__meta">
-<div class="product-block product-block--header">
-<nav class="breadcrumb" aria-label="{{ 'es.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'es.home' | t }}</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- if collection -%} <a href="{{ collection.url }}">{{ collection.title | escape }}</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- endif -%}</nav>
-<h1 class="h2 product-single__title">{{ product.title | escape }}</h1>
-</div>
-<div class="product-block product-block--price">
+<div class="es-pdp__info">
+<nav class="es-crumbs" aria-label="{{ 'es.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'es.home' | t }}</a>{%- if collection -%}<span aria-hidden="true">·</span><a href="{{ collection.url }}">{{ collection.title | escape }}</a>{%- endif -%}</nav>
+<p class="es-kicker">{{ 'es.pdp_kicker' | t }}</p>
+<h1 class="es-title">{{ product.title | escape }}</h1>
+<div class="es-price">
 {%- if current_variant.compare_at_price > current_variant.price -%}
-<span class="visually-hidden">{{ 'es.regular_price' | t }}</span><span class="product__price product__price--compare">{{ current_variant.compare_at_price | money }}</span>
-<span class="visually-hidden">{{ 'es.sale_price' | t }}</span><span class="product__price on-sale">{{ current_variant.price | money }}</span>
+<span class="es-price__now">{{ current_variant.price | money }}</span>
+<s class="es-price__was">{{ current_variant.compare_at_price | money }}</s>
 {%- assign saving = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
-<span class="product__price-savings">{{ 'es.save_percent' | t }} {{ saving }}%</span>
+<span class="es-price__save">{{ 'es.save_percent' | t }} {{ saving }}%</span>
 {%- else -%}
-<span class="product__price">{{ current_variant.price | money }}</span>
+<span class="es-price__now">{{ current_variant.price | money }}</span>
 {%- endif -%}
-{%- if section.settings.policy_text != blank -%}<div class="product__policies rte">{{ section.settings.policy_text }}</div>{%- endif -%}
 </div>
+<p class="es-policy">{{ 'es.pdp_policy' | t }}</p>
+<div class="es-orn"><i></i></div>
 {%- liquid
   assign mf = product.metafields.custom
   assign metal = mf.metal_colour.value | default: mf.metal_color.value
@@ -50,188 +48,196 @@
     endfor
   endif
   if metal == blank
-    assign metal = section.settings.default_metal
+    assign metal = 'es.pdp_default_metal' | t
   endif
   assign gold_w = mf.gold_weight.value
   if gold_w == blank and current_variant.weight > 0
     assign es_gram = 'es.gram' | t
     assign gold_w = current_variant.weight | divided_by: 1.0 | append: ' ' | append: es_gram
   endif
-  assign karat = mf.karat.value | default: section.settings.default_karat
+  assign karat = mf.karat.value
+  if karat == blank
+    assign karat = 'es.pdp_default_karat' | t
+  endif
   assign stone = mf.stone.value
   assign diamond_w = mf.diamond_weight.value
 -%}
-<div class="product-block">
 <div class="es-specs">
-<h4>{{ 'es.specs' | t }}</h4>
-<table><tbody>
-{%- if metal != blank -%}<tr><td>{{ 'es.metal_color' | t }}</td><td>{{ metal | escape }}</td></tr>{%- endif -%}
-{%- if karat != blank -%}<tr><td>{{ 'es.karat' | t }}</td><td>{{ karat | escape }}</td></tr>{%- endif -%}
-{%- if gold_w != blank -%}<tr><td>{{ 'es.gold_weight' | t }}</td><td>{{ gold_w | escape }}</td></tr>{%- endif -%}
-{%- if stone != blank -%}<tr><td>{{ 'es.stones' | t }}</td><td>{{ stone | escape }}</td></tr>{%- endif -%}
-{%- if diamond_w != blank -%}<tr><td>{{ 'es.diamond_weight' | t }}</td><td>{{ diamond_w | escape }}</td></tr>{%- endif -%}
-{%- if current_variant.sku != blank -%}<tr><td>{{ 'es.model_number' | t }}</td><td>{{ current_variant.sku | escape }}</td></tr>{%- endif -%}
-</tbody></table>
+<p class="es-label">{{ 'es.specs' | t }}</p>
+<dl class="es-specs__grid">
+{%- if metal != blank -%}<div><dt>{{ 'es.metal_color' | t }}</dt><dd>{{ metal | escape }}</dd></div>{%- endif -%}
+{%- if karat != blank -%}<div><dt>{{ 'es.karat' | t }}</dt><dd>{{ karat | escape }}</dd></div>{%- endif -%}
+{%- if gold_w != blank -%}<div><dt>{{ 'es.gold_weight' | t }}</dt><dd>{{ gold_w | escape }}</dd></div>{%- endif -%}
+{%- if stone != blank -%}<div><dt>{{ 'es.stones' | t }}</dt><dd>{{ stone | escape }}</dd></div>{%- endif -%}
+{%- if diamond_w != blank -%}<div><dt>{{ 'es.diamond_weight' | t }}</dt><dd>{{ diamond_w | escape }}</dd></div>{%- endif -%}
+{%- if current_variant.sku != blank -%}<div><dt>{{ 'es.model_number' | t }}</dt><dd dir="ltr">{{ current_variant.sku | escape }}</dd></div>{%- endif -%}
+</dl>
 </div>
-</div>
-{%- form 'product', product, class: 'product-single__form', id: 'ProductForm-main' -%}
-{%- if product.has_only_default_variant -%}
-{%- if metal != blank -%}
-<div class="product-block es-options">
-<span class="variant__label">{{ 'es.color' | t }}</span>
-<div class="es-swatches"><span class="es-swatch is-active">{{ metal | split: ' ' | first | escape }}</span></div>
-</div>
-{%- endif -%}
-{%- else -%}
+{%- form 'product', product, class: 'es-form', id: 'ProductForm-main' -%}
+{%- unless product.has_only_default_variant -%}
 {%- for option in product.options_with_values -%}
-<div class="product-block es-options" data-es-option="{{ forloop.index0 }}">
-<span class="variant__label">{{ option.name | escape }}</span>
+<div class="es-opt" data-es-option="{{ forloop.index0 }}">
+<p class="es-label">{{ option.name | escape }}</p>
 <div class="es-swatches">
 {%- for value in option.values -%}<button type="button" class="es-swatch{% if option.selected_value == value %} is-active{% endif %}" data-es-value="{{ value | escape }}">{{ value | escape }}</button>{%- endfor -%}
 </div>
 </div>
 {%- endfor -%}
 <script type="application/json" id="EsVariants-{{ section.id }}">{{ product.variants | json }}</script>
-{%- endif -%}
+{%- endunless -%}
 <input type="hidden" name="id" value="{{ current_variant.id }}" class="es-variant-id">
 <input type="hidden" name="return_to" value="" class="es-return-to">
-<div class="product-block">
-<div class="product__quantity">
-<label class="variant__label" for="es-qty">{{ 'es.quantity' | t }}</label>
-<div class="es-qty"><button type="button" class="es-qty__btn" data-es-qty="-1" aria-label="{{ 'es.qty_minus' | t }}">&minus;</button><input id="es-qty" type="number" name="quantity" value="1" min="1" class="es-qty__num"><button type="button" class="es-qty__btn" data-es-qty="1" aria-label="{{ 'es.qty_plus' | t }}">+</button></div>
+<div class="es-buy">
+<div class="es-qty"><button type="button" class="es-qty__btn" data-es-qty="-1" aria-label="{{ 'es.qty_minus' | t }}">&minus;</button><input type="number" name="quantity" value="1" min="1" class="es-qty__num" aria-label="{{ 'es.quantity' | t }}"><button type="button" class="es-qty__btn" data-es-qty="1" aria-label="{{ 'es.qty_plus' | t }}">+</button></div>
+<button type="submit" name="add" class="es-cta"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}{{ 'es.add_to_cart' | t }}{% else %}{{ 'es.sold_out' | t }}{% endif %}</button>
 </div>
-</div>
-<div class="product-block">
-<button type="submit" name="add" class="btn btn--secondary btn--full es-add-to-cart"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}{{ 'es.add_to_cart' | t }}{% else %}{{ 'es.sold_out' | t }}{% endif %}</button>
-{%- if current_variant.available -%}<button type="submit" name="add" class="es-buy-it-now" data-es-buy-now>{{ 'es.buy_now' | t }}</button>{%- endif -%}
-</div>
+{%- if current_variant.available -%}<button type="submit" name="add" class="es-cta2" data-es-buy-now>{{ 'es.buy_now' | t }}</button>{%- endif -%}
 {%- endform -%}
 {%- if current_variant.available -%}
 {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity <= section.settings.low_stock and current_variant.inventory_quantity > 0 -%}
-<div class="es-stock es-stock--low"><span class="es-stock__dot"></span>{{ 'es.low_stock' | t }} {{ current_variant.inventory_quantity }} {% if current_variant.inventory_quantity == 1 %}{{ 'es.piece_left' | t }}{% else %}{{ 'es.pieces_left' | t }}{% endif %}</div>
+<p class="es-stock es-stock--low"><span></span>{{ 'es.low_stock' | t }} {{ current_variant.inventory_quantity }} {% if current_variant.inventory_quantity == 1 %}{{ 'es.piece_left' | t }}{% else %}{{ 'es.pieces_left' | t }}{% endif %}</p>
 {%- else -%}
-<div class="es-stock es-stock--in"><span class="es-stock__dot"></span>{{ 'es.in_stock' | t }}</div>
+<p class="es-stock"><span></span>{{ 'es.in_stock' | t }}</p>
 {%- endif -%}
 {%- endif -%}
-{%- if section.settings.point_1 != blank or section.settings.point_2 != blank or section.settings.point_3 != blank -%}
-<div class="product-block product-block--sales-point">
-<ul class="es-points">
-{%- if section.settings.point_1 != blank -%}<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>{{ section.settings.point_1 | escape }}</span></li>{%- endif -%}
-{%- if section.settings.point_2 != blank -%}<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span>{{ section.settings.point_2 | escape }}</span></li>{%- endif -%}
-{%- if section.settings.point_3 != blank -%}<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span>{{ section.settings.point_3 | escape }}</span></li>{%- endif -%}
+<ul class="es-trust">
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>{{ 'es.pdp_point1' | t }}</span></li>
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span>{{ 'es.pdp_point2' | t }}</span></li>
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/></svg><span>{{ 'es.pdp_point3' | t }}</span></li>
 </ul>
-</div>
-{%- endif -%}
-{%- if section.settings.note != blank -%}
-<div class="product-block"><div class="es-note"><strong>&#128204; {{ section.settings.note_title | escape }}</strong><div class="rte">{{ section.settings.note }}</div></div></div>
-{%- endif -%}
+<div class="es-note"><p class="es-note__t">{{ 'es.pdp_note_title' | t }}</p><div class="es-note__b">{{ 'es.pdp_note_html' | t }}</div></div>
 {%- if product.description != blank -%}
-<div class="product-block"><div class="rte es-description">{{ product.description }}</div></div>
+<details class="es-acc" open><summary>{{ 'es.pdp_description' | t }}</summary><div class="es-acc__b rte">{{ product.description }}</div></details>
 {%- endif -%}
-<div class="product-block es-accordions">
-{%- if section.settings.shipping_text != blank -%}<details class="es-acc"><summary>{{ 'es.shipping_delivery' | t }}</summary><div class="rte">{{ section.settings.shipping_text }}</div></details>{%- endif -%}
-{%- if section.settings.care_text != blank -%}<details class="es-acc"><summary>{{ 'es.jewellery_care' | t }}</summary><div class="rte">{{ section.settings.care_text }}</div></details>{%- endif -%}
-</div>
-</div>
-</div>
+<details class="es-acc"><summary>{{ 'es.shipping_delivery' | t }}</summary><div class="es-acc__b">{{ 'es.pdp_shipping_html' | t }}</div></details>
+<details class="es-acc"><summary>{{ 'es.jewellery_care' | t }}</summary><div class="es-acc__b">{{ 'es.pdp_care_html' | t }}</div></details>
+{%- if section.settings.whatsapp != blank -%}<a class="es-wa" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' }}?text={{ 'es.whatsapp_msg' | t | append: product.title | append: ' ' | append: shop.url | append: product.url | url_encode }}" target="_blank" rel="noopener">{{ 'es.ask_whatsapp' | t }}</a>{%- endif -%}
 </div>
 </div>
 </div>
 {%- assign rec_collection = collections[section.settings.related_handle] -%}
 {%- for c in product.collections -%}{%- if c.handle != 'all' and c.products_count > 4 -%}{%- assign rec_collection = c -%}{%- break -%}{%- endif -%}{%- endfor -%}
 {%- if rec_collection != blank and rec_collection.products_count > 1 -%}
-<div class="index-section es-related"><div class="page-width">
-<div class="section-header"><h2 class="section-header__title h2">{{ section.settings.related_title | escape }}</h2></div>
-<div class="grid grid--uniform">
+<div class="es-rel">
+<p class="es-kicker es-rel__k">{{ 'es.pdp_kicker' | t }}</p>
+<h2 class="es-rel__t">{{ 'es.pdp_related' | t }}</h2>
+<div class="es-orn"><i></i></div>
+<div class="es-rel__grid">
 {%- assign shown = 0 -%}
 {%- for p in rec_collection.products -%}
 {%- if p.id != product.id and shown < 4 -%}
 {%- assign shown = shown | plus: 1 -%}
-<div class="grid__item grid-product small--one-half medium-up--one-quarter">
-<div class="grid-product__content"><div class="grid__item-image-wrapper"><div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
-{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 900 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: p.title }}{%- endif -%}
-</div></div>
-<a class="grid-product__link" href="{{ p.url }}"><div class="grid-product__meta"><div class="grid-product__title grid-product__title--body">{{ p.title | escape }}</div><div class="grid-product__price">{%- if p.compare_at_price > p.price -%}<span class="grid-product__price--original">{{ p.compare_at_price | money }}</span> {%- endif -%}{{ p.price | money }}</div></div></a>
-</div></div>
-</div>
+<a class="es-card" href="{{ p.url }}">
+<span class="es-card__img">{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 46vw', widths: '360, 540, 700', alt: p.title }}{%- endif -%}</span>
+<span class="es-card__t">{{ p.title | escape }}</span>
+<span class="es-card__p">{%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s> {%- endif -%}{{ p.price | money }}</span>
+</a>
 {%- endif -%}
 {%- endfor -%}
 </div>
-</div></div>
+</div>
 {%- endif -%}
+</div>
 <style>
-.es-product { padding-top: 30px; padding-bottom: 40px; }
-.es-gallery__main { position: relative; background: #f6f1eb; }
-.es-gallery__img { display: none; width: 100%; height: auto; }
-.es-gallery__img.is-active { display: block; }
-.es-gallery__thumbs { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; }
-.es-gallery__thumb { flex: 0 0 auto; width: 62px; height: 88px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; }
-.es-gallery__thumb.is-active { border-color: #000; }
-.es-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.es-gallery__dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-.es-gallery__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #000; background: transparent; padding: 0; }
-.es-gallery__dot.is-active { background: #000; }
-.es-product .product-single__meta { padding-left: 30px; }
-.es-product .breadcrumb { font-size: 15px; margin-bottom: 10px; }
-.es-product .breadcrumb a { color: inherit; text-decoration: none; }
-.es-product .product-single__title { font-size: 38px; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: .025em; margin-bottom: 10px; }
-.es-product .product-block { margin-bottom: 25px; }
-.es-product .product-block--header { margin-bottom: 15px; }
-.es-product .product__price { font-size: 20px; margin-right: 8px; }
-.es-product .product__price--compare { text-decoration: line-through; }
-.es-product .product__price-savings { color: #c93a3a; font-size: 16px; }
-.es-product .product__policies { font-size: 14px; margin-top: 2px; }
-.es-specs h4 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin: 0 0 10px; }
-.es-specs table { width: 100%; border-collapse: collapse; }
-.es-specs td { padding: 7px 0; border-bottom: 1px solid #e6e6e6; font-size: 15px; width: 50%; }
-.es-specs td:first-child { color: #8a8a8a; }
-.es-product .variant__label { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
-.es-qty { display: inline-flex; align-items: center; border: 1px solid #e0e0e0; }
-.es-qty__btn { width: 30px; height: 32px; border: 0; background: none; cursor: pointer; font-size: 16px; }
-.es-qty__num { width: 36px; height: 32px; border: 0; text-align: center; -moz-appearance: textfield; padding: 0; }
-.es-qty__num::-webkit-inner-spin-button, .es-qty__num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-html body .es-product .btn.es-add-to-cart { display: block; width: 100%; background: #fff !important; color: #000 !important; border: 1px solid #000 !important; border-radius: 30px; padding: 12px 20px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 10px; cursor: pointer; }
-.es-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-.es-swatch { display: inline-block; min-width: 60px; padding: 8px 14px; border: 1px solid #d9d9d9; background: #fff; font-size: 15px; text-align: center; cursor: pointer; color: #000; }
-.es-swatch.is-active { border: 2px solid #000; padding: 7px 13px; }
-.es-buy-it-now { display: block; width: 100%; background: #000; color: #fff; border: 1px solid #000; border-radius: 30px; padding: 13px 20px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
-.es-stock { display: flex; align-items: center; gap: 12px; font-size: 16px; margin: -5px 0 22px; }
-.es-stock__dot { width: 9px; height: 9px; border-radius: 50%; background: #3aa657; box-shadow: 0 0 0 3px rgba(58,166,87,.15); }
-.es-stock--low .es-stock__dot { background: #f0a92b; box-shadow: 0 0 0 3px rgba(240,169,43,.18); animation: esPulse 1.6s infinite; }
-@keyframes esPulse { 50% { box-shadow: 0 0 0 6px rgba(240,169,43,0); } }
-.es-points { list-style: none; margin: 0; padding: 0; }
-.es-points li { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 16px; }
-.es-note { background: #f9f9f9; border: 1px solid #ececec; padding: 16px; }
-.es-note strong { font-size: 13px; }
-.es-note .rte { font-size: 13px; line-height: 1.7; }
-.es-note .rte p { margin: 8px 0 0; }
-.es-acc { border-top: 1px solid #e6e6e6; }
-.es-acc:last-of-type { border-bottom: 1px solid #e6e6e6; }
-.es-acc summary { list-style: none; cursor: pointer; padding: 14px 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; }
-.es-acc summary::-webkit-details-marker { display: none; }
-.es-acc summary:after { content: "+"; font-size: 18px; font-weight: 400; }
-.es-acc[open] summary:after { content: "-"; }
-.es-acc .rte { padding: 0 0 14px; font-size: 14px; }
-.es-related { padding-top: 40px; padding-bottom: 40px; }
-.es-related .grid-product__meta { text-align: center; padding-top: 10px; }
-.es-gallery__main { aspect-ratio: 4 / 5; overflow: hidden; } .es-gallery__img.is-active { width: 100%; height: 100%; object-fit: cover; } .es-gallery__img { border-radius: 2px; } @media (max-width: 768px) { .es-product { padding-top: 14px; } .es-product .page-width { padding-left: 16px; padding-right: 16px; } .es-product .product-single__meta { padding: 0; margin-top: 18px; } .es-product .product-block--header, .es-product .product-block--price { text-align: center; } .es-product .breadcrumb { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 8px; } .es-product .breadcrumb a { color: #8a8a8a; } .es-product .product-single__title { font-size: 22px; line-height: 1.25; letter-spacing: .04em; margin-bottom: 6px; } .es-product .product-block--header { margin-bottom: 8px; } .es-product .product__price { font-size: 19px; margin-right: 0; } .es-product .product__policies { font-size: 13px; color: #777; margin-top: 4px; } .es-product .product-block { margin-bottom: 20px; } .es-gallery__dots { margin-top: 10px; } .es-specs td { font-size: 14px; } .es-points li { font-size: 15px; } } @media (max-width: 768px) { .es-gallery { margin-bottom: 26px; } .es-gallery__dots { position: static !important; } .es-product .product__policies, .es-product .product__policies p { text-align: center !important; } .es-product .es-specs h4, .es-product .variant__label, .es-product .product__quantity, .es-product .es-note, .es-product .es-note strong, .es-product .es-description, .es-product .es-description p { text-align: left !important; } .es-product .es-swatches { justify-content: flex-start; } }
+.es-pdp{--g:#c9a24d;--g2:#ecd08a;--ink:#0e0d0b;--iv:#efe6d2;--mu:#9a907e;--ln:rgba(201,162,77,.22);background:radial-gradient(80% 50% at 50% 0,rgba(201,162,77,.08),transparent 70%),var(--ink);color:var(--iv);padding:28px 0 56px}
+.es-pdp *{box-sizing:border-box}
+.es-pdp__wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.es-pdp__grid{display:grid;grid-template-columns:1fr;gap:26px}
+@media (min-width:990px){.es-pdp__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:start}.es-pdp__media{position:sticky;top:110px}}
+.es-gallery__main{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:16px;border:1px solid var(--ln);background:#151310}
+.es-gallery__img{display:none;width:100%;height:100%;object-fit:cover}
+.es-gallery__img.is-active{display:block;animation:esFade .45s ease}
+@keyframes esFade{from{opacity:.3}to{opacity:1}}
+.es-gallery__count{position:absolute;bottom:12px;inset-inline-end:12px;padding:4px 10px;border-radius:20px;background:rgba(14,13,11,.7);border:1px solid var(--ln);font-size:12px;color:var(--iv);direction:ltr}
+.es-gallery__count b{color:var(--g2);font-weight:600}
+.es-gallery__badge{position:absolute;top:12px;inset-inline-start:12px;padding:5px 12px;border-radius:20px;background:linear-gradient(135deg,var(--g2),var(--g));color:#14110b;font-size:12px;font-weight:700}
+.es-gallery__thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.es-gallery__thumb{flex:0 0 auto;width:64px;height:80px;padding:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.es-gallery__thumb.is-active{opacity:1;border-color:var(--g)}
+.es-gallery__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.es-crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--mu);margin-bottom:14px}
+.es-crumbs a{color:var(--mu)!important;text-decoration:none}
+.es-crumbs a:hover{color:var(--g2)!important}
+.es-kicker{margin:0 0 8px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--g)}
+.es-title{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.25;font-weight:400;letter-spacing:.01em;color:var(--iv);text-transform:none}
+[dir=rtl] .es-title{font-family:inherit;font-weight:600}
+.es-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.es-price__now{font-family:Georgia,serif;font-size:28px;color:var(--g2);letter-spacing:.02em}
+.es-price__was{font-size:16px;color:var(--mu)}
+.es-price__save{padding:3px 10px;border-radius:20px;border:1px solid var(--g);color:var(--g2);font-size:12px}
+.es-policy{margin:6px 0 0;font-size:12.5px;color:var(--mu)}
+.es-orn{position:relative;height:1px;margin:24px 0;background:linear-gradient(90deg,transparent,rgba(201,162,77,.6),transparent)}
+.es-orn i{position:absolute;left:50%;top:50%;width:6px;height:6px;background:var(--g);transform:translate(-50%,-50%) rotate(45deg)}
+.es-label{margin:0 0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a98a45}
+.es-specs__grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.es-specs__grid div{padding:11px 14px;border:1px solid var(--ln);border-radius:12px;background:rgba(201,162,77,.04)}
+.es-specs__grid dt{font-size:11.5px;color:var(--mu);margin:0 0 3px}
+.es-specs__grid dd{margin:0;font-size:14.5px;color:var(--iv)}
+.es-opt{margin-top:20px}
+.es-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.es-swatch{padding:9px 16px;border:1px solid var(--ln);border-radius:30px;background:transparent;color:var(--iv);font-size:14px;cursor:pointer}
+.es-swatch.is-active{border-color:var(--g);color:var(--g2);background:rgba(201,162,77,.08)}
+.es-form{margin-top:22px}
+.es-buy{display:flex;gap:10px;align-items:stretch}
+.es-qty{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:30px;padding:0 4px}
+.es-qty__btn{width:34px;height:48px;border:0;background:none;color:var(--g2);font-size:18px;cursor:pointer}
+.es-qty__num{width:34px;height:48px;border:0;background:transparent;color:var(--iv);text-align:center;font-size:15px;-moz-appearance:textfield;padding:0}
+.es-qty__num::-webkit-inner-spin-button,.es-qty__num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.es-cta{flex:1;min-height:50px;border:0;border-radius:30px;background:linear-gradient(135deg,#f0d690,#c9a24d);color:#14110b;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(201,162,77,.18);transition:filter .2s}
+.es-cta:hover{filter:brightness(1.07)}
+.es-cta[disabled]{opacity:.5;cursor:not-allowed}
+.es-cta2{display:block;width:100%;margin-top:10px;min-height:48px;border:1px solid var(--g);border-radius:30px;background:transparent;color:var(--g2);font-size:13.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.es-cta2:hover{background:rgba(201,162,77,.1)}
+.es-stock{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:13.5px;color:var(--iv)}
+.es-stock span{width:8px;height:8px;border-radius:50%;background:#58c27d;box-shadow:0 0 0 4px rgba(88,194,125,.15)}
+.es-stock--low span{background:#f0a92b;box-shadow:0 0 0 4px rgba(240,169,43,.18)}
+.es-trust{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.es-trust li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:1px solid var(--ln);border-radius:12px;text-align:center;font-size:12px;line-height:1.5;color:#d8cfbb}
+.es-trust svg{color:var(--g)}
+.es-note{margin-top:18px;padding:14px 16px;border-inline-start:2px solid var(--g);background:rgba(201,162,77,.05);border-radius:4px 10px 10px 4px}
+[dir=rtl] .es-note{border-radius:10px 4px 4px 10px}
+.es-note__t{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--g2)}
+.es-note__b{font-size:13px;line-height:1.8;color:#cfc6b3}
+.es-note__b p{margin:0}
+.es-acc{border-bottom:1px solid var(--ln)}
+.es-acc:first-of-type{margin-top:22px;border-top:1px solid var(--ln)}
+.es-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--iv)}
+.es-acc summary::-webkit-details-marker{display:none}
+.es-acc summary:after{content:"+";font-size:20px;color:var(--g);letter-spacing:0}
+.es-acc[open] summary:after{content:"\2212"}
+.es-acc__b{padding:0 0 16px;font-size:14px;line-height:1.8;color:#cfc6b3}
+.es-acc__b p{margin:0 0 8px}
+.es-acc__b,.es-acc__b *{color:#cfc6b3!important}
+.es-wa{display:block;margin-top:16px;padding:12px;border:1px solid var(--ln);border-radius:30px;text-align:center;color:var(--iv)!important;text-decoration:none}
+.es-rel{max-width:1240px;margin:64px auto 0;padding:0 20px;text-align:center}
+.es-rel__k{margin-bottom:6px}
+.es-rel__t{margin:0;font-family:Georgia,serif;font-size:26px;font-weight:400;color:var(--iv);text-transform:none;letter-spacing:.01em}
+[dir=rtl] .es-rel__t{font-family:inherit;font-weight:600}
+.es-rel .es-orn{width:160px;margin:16px auto 26px}
+.es-rel__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (min-width:990px){.es-rel__grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+.es-card{display:block;text-decoration:none!important;color:var(--iv)!important}
+.es-card__img{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:14px;border:1px solid var(--ln);background:#151310}
+.es-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.es-card:hover .es-card__img img{transform:scale(1.04)}
+.es-card__t{display:block;margin-top:10px;font-size:13.5px;line-height:1.45}
+.es-card__p{display:block;margin-top:4px;font-size:13px;color:var(--g2)}
+.es-card__p s{color:var(--mu);margin-inline-end:6px}
+@media (max-width:989px){.es-pdp{padding-top:14px}.es-pdp__wrap{padding:0 14px}.es-title{font-size:24px}.es-price__now{font-size:24px}.es-gallery__thumbs{display:none}.es-gallery__main{border-radius:14px}.es-trust li{font-size:11px;padding:12px 6px}}
 </style>
 <script>
 (function(){
-var root = document.getElementById('ProductSection-{{ section.id }}'); if (!root) return;
-var imgs = root.querySelectorAll('.es-gallery__img'), btns = root.querySelectorAll('.es-gallery__thumb, .es-gallery__dot');
-function show(i){ imgs.forEach(function(el){ el.classList.toggle('is-active', el.dataset.index == i); }); btns.forEach(function(el){ el.classList.toggle('is-active', el.dataset.index == i); }); }
-btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.index); }); });
-var cur = 0, startX = null, main = root.querySelector('.es-gallery__main');
-if (main) { main.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true}); main.addEventListener('touchend', function(e){ if (startX === null) return; var dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 40) { cur = (cur + (dx < 0 ? 1 : -1) + imgs.length) % imgs.length; show(cur); } startX = null; }); }
-root.querySelectorAll('[data-es-qty]').forEach(function(b){ b.addEventListener('click', function(){ var n = root.querySelector('.es-qty__num'); n.value = Math.max(1, (parseInt(n.value, 10) || 1) + parseInt(b.dataset.esQty, 10)); }); });
-var buy = root.querySelector('[data-es-buy-now]'); if (buy) buy.addEventListener('click', function(){ root.querySelector('.es-return-to').value = '/checkout'; });
-var vj = document.getElementById('EsVariants-{{ section.id }}');
-if (vj) { var variants = JSON.parse(vj.textContent); var groups = root.querySelectorAll('[data-es-option]');
-groups.forEach(function(g){ g.querySelectorAll('.es-swatch').forEach(function(b){ b.addEventListener('click', function(){ g.querySelectorAll('.es-swatch').forEach(function(x){ x.classList.remove('is-active'); }); b.classList.add('is-active');
-var sel = []; groups.forEach(function(gg){ var a = gg.querySelector('.es-swatch.is-active'); sel.push(a ? a.dataset.esValue : null); });
-var v = variants.find(function(v){ return v.options.every(function(o, i){ return o == sel[i]; }); });
-if (v) { var u = new URL(window.location.href); u.searchParams.set('variant', v.id); window.location.href = u.toString(); } }); }); }); }
+var root=document.getElementById('ProductSection-{{ section.id }}');if(!root)return;
+var imgs=root.querySelectorAll('.es-gallery__img'),btns=root.querySelectorAll('.es-gallery__thumb'),cnt=root.querySelector('[data-es-cur]'),cur=0;
+function show(i){cur=+i;imgs.forEach(function(el){el.classList.toggle('is-active',el.dataset.index==i)});btns.forEach(function(el){el.classList.toggle('is-active',el.dataset.index==i)});if(cnt)cnt.textContent=cur+1}
+btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.index)})});
+var sx=null,main=root.querySelector('.es-gallery__main');
+if(main&&imgs.length>1){main.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});main.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){var rtl=document.documentElement.dir==='rtl';var step=(dx<0?1:-1)*(rtl?-1:1);show((cur+step+imgs.length)%imgs.length)}sx=null})}
+root.querySelectorAll('[data-es-qty]').forEach(function(b){b.addEventListener('click',function(){var n=root.querySelector('.es-qty__num');n.value=Math.max(1,(parseInt(n.value,10)||1)+parseInt(b.dataset.esQty,10))})});
+var buy=root.querySelector('[data-es-buy-now]');if(buy)buy.addEventListener('click',function(){root.querySelector('.es-return-to').value='/checkout'});
+var vj=document.getElementById('EsVariants-{{ section.id }}');
+if(vj){var variants=JSON.parse(vj.textContent),groups=root.querySelectorAll('[data-es-option]');
+groups.forEach(function(g){g.querySelectorAll('.es-swatch').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('.es-swatch').forEach(function(x){x.classList.remove('is-active')});b.classList.add('is-active');var sel=[];groups.forEach(function(gg){var a=gg.querySelector('.es-swatch.is-active');sel.push(a?a.dataset.esValue:null)});var v=variants.find(function(v){return v.options.every(function(o,i){return o==sel[i]})});if(v){var u=new URL(window.location.href);u.searchParams.set('variant',v.id);window.location.href=u.toString()}})})})}
 })();
 </script>
 {% schema %}

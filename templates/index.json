@@ -17,7 +17,7 @@
       "type": "category-tiles",
       "custom_css": [],
       "settings": {
-        "title": "Shop by Category",
+        "title": "تسوّقي حسب الفئة",
         "handles": "diamond-collection,gift-collection,wedding-rings,rings,necklaces,bracelets-bangles,sets",
         "labels": "",
         "links": "",
@@ -31,7 +31,7 @@
         "option_HKygGe": {
           "type": "option",
           "settings": {
-            "title": "Names",
+            "title": "أسماء",
             "icon": "name",
             "link": ""
           }
@@ -39,7 +39,7 @@
         "option_yUWBLt": {
           "type": "option",
           "settings": {
-            "title": "Gold",
+            "title": "ذهب",
             "icon": "gold",
             "link": ""
           }
@@ -47,7 +47,7 @@
         "option_QcaXHa": {
           "type": "option",
           "settings": {
-            "title": "Diamond",
+            "title": "ألماس",
             "icon": "diamond",
             "link": ""
           }
@@ -60,36 +60,36 @@
       ],
       "name": "Customize showcase",
       "settings": {
-        "heading": "Customize",
-        "hint": "Tap to choose",
-        "tagline": "We can craft <em>any design</em> for you",
+        "heading": "صمّمي قطعتك",
+        "hint": "اضغطي للاختيار",
+        "tagline": "نقدر نصنع لك <em>أي تصميم</em> تحلمي بيه",
         "open_default": false
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Best Seller",
+        "title": "الأكثر مبيعًا",
         "collection_handle": "all",
         "limit": 4,
         "reverse": false,
-        "view_all_label": "View all"
+        "view_all_label": "عرض الكل"
       }
     },
     "new_arrivals": {
       "type": "new-arrivals",
       "settings": {
-        "title": "New Arrivals",
+        "title": "وصل حديثًا",
         "collection_handle": "all",
         "limit": 4,
         "reverse": true,
-        "view_all_label": "View all"
+        "view_all_label": "عرض الكل"
       }
     },
     "story_tiles": {
       "type": "story-tiles",
       "settings": {
-        "title": "Our Collections",
+        "title": "مجموعاتنا",
         "handles": "butterfly,blossom,golden-beads,links-chains,sparkle,colors,textured-gold",
         "labels": "",
         "links": "",
@@ -100,19 +100,19 @@
     "diamond_feature": {
       "type": "diamond-feature",
       "settings": {
-        "title": "Our Sets",
+        "title": "أطقمنا",
         "collection_handle": "sets",
         "limit": 4,
         "reverse": false,
-        "view_all_label": "View all"
+        "view_all_label": "عرض الكل"
       }
     },
     "featured_collections_grid": {
       "type": "featured-collections-grid",
       "settings": {
-        "title": "Shop by Price",
+        "title": "تسوّقي حسب السعر",
         "handles": "rings,bracelets-bangles,necklaces,sets",
-        "labels": "Under EGP 10000,EGP 10000 – 20000,EGP 20000 – 35000,EGP 35000 & Above",
+        "labels": "أقل من 10000 جنيه,من 10000 لـ 20000 جنيه,من 20000 لـ 35000 جنيه,35000 جنيه فأكثر",
         "links": "/collections/all?filter.v.price.lte=10000,/collections/all?filter.v.price.gte=10000&filter.v.price.lte=20000,/collections/all?filter.v.price.gte=20000&filter.v.price.lte=35000,/collections/all?filter.v.price.gte=35000",
         "column_class": "medium-up--one-quarter",
         "image_index": 1

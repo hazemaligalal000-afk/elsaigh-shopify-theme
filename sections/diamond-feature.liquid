@@ -9,7 +9,7 @@
 {%- if section.settings.reverse -%}{%- assign grid_products = grid_collection.products | reverse -%}{%- else -%}{%- assign grid_products = grid_collection.products -%}{%- endif -%}
 {%- for product in grid_products limit: section.settings.limit -%}
 <div class="grid__item grid-product small--one-half medium-up--one-quarter" data-aos="row-of-4" data-product-handle="{{ product.handle }}" data-product-id="{{ product.id }}">
-<div class="grid-product__content">{%- if product.compare_at_price > product.price -%}<div class="grid-product__tag grid-product__tag--sale">Sale</div>{%- endif -%}<div class="grid__item-image-wrapper">
+<div class="grid-product__content">{%- if product.compare_at_price > product.price -%}<div class="grid-product__tag grid-product__tag--sale">خصم</div>{%- endif -%}<div class="grid__item-image-wrapper">
 <div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
 <image-element data-aos="image-fade-in" data-aos-offset="150">
 {%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 1080 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 39vw', widths: '360, 540, 720, 900, 1080', alt: product.title }}{%- endif -%}
@@ -21,9 +21,9 @@
 </div>{%- endif -%}</div>
 <a class="grid-product__link" href="{{ product.url | within: grid_collection }}">
 <div class="grid-product__meta">
-<div class="grid-product__title grid-product__title--body">{{ product.title | escape }}</div><div class="grid-product__price">{%- if product.compare_at_price > product.price -%}<span class="visually-hidden">Regular price</span>
+<div class="grid-product__title grid-product__title--body">{{ product.title | escape }}</div><div class="grid-product__price">{%- if product.compare_at_price > product.price -%}<span class="visually-hidden">السعر الأصلي</span>
 <span class="grid-product__price--original">{{ product.compare_at_price | money }}</span>
-<span class="visually-hidden">Sale price</span>{%- endif -%}{{ product.price | money }}</div></div>
+<span class="visually-hidden">سعر الخصم</span>{%- endif -%}{{ product.price | money }}</div></div>
 </a>
 </div>
 </div>
@@ -36,5 +36,5 @@
 </div>
 
 {% schema %}
-{"name": "Diamond Feature", "settings": [{"type": "text", "id": "title", "label": "Heading", "default": "Our Sets"}, {"type": "text", "id": "collection_handle", "label": "Collection handle", "default": "sets"}, {"type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4}, {"type": "checkbox", "id": "reverse", "label": "Newest first", "default": false}, {"type": "text", "id": "view_all_label", "label": "View all label", "default": "View all"}]}
+{"name": "Diamond Feature", "settings": [{"type": "text", "id": "title", "label": "Heading", "default": "أطقمنا"}, {"type": "text", "id": "collection_handle", "label": "Collection handle", "default": "sets"}, {"type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4}, {"type": "checkbox", "id": "reverse", "label": "Newest first", "default": false}, {"type": "text", "id": "view_all_label", "label": "View all label", "default": "عرض الكل"}]}
 {% endschema %}

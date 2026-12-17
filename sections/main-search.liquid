@@ -21,7 +21,7 @@
 {% endfor %}
 </div>
 {% if paginate.pages > 1 %}
-<nav class="el-search__pagination" aria-label="Pagination">
+<nav class="el-search__pagination" aria-label="الصفحات">
 {% if paginate.previous %}<a href="{{ paginate.previous.url }}">{{ section.settings.previous_label | escape }}</a>{% endif %}
 <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
 {% if paginate.next %}<a href="{{ paginate.next.url }}">{{ section.settings.next_label | escape }}</a>{% endif %}
@@ -48,13 +48,13 @@
 {
 "name":"Search",
 "settings":[
-{"type":"text","id":"heading","label":"Heading","default":"Search"},
-{"type":"text","id":"search_label","label":"Search field label","default":"Search products"},
-{"type":"text","id":"search_button","label":"Button label","default":"Search"},
-{"type":"text","id":"results_label","label":"Results label","default":"results"},
-{"type":"text","id":"no_results","label":"No results text","default":"No matching items were found."},
-{"type":"text","id":"previous_label","label":"Previous page label","default":"Previous"},
-{"type":"text","id":"next_label","label":"Next page label","default":"Next"},
+{"type":"text","id":"heading","label":"Heading","default":"بحث"},
+{"type":"text","id":"search_label","label":"Search field label","default":"ابحث عن منتج"},
+{"type":"text","id":"search_button","label":"Button label","default":"بحث"},
+{"type":"text","id":"results_label","label":"Results label","default":"نتيجة"},
+{"type":"text","id":"no_results","label":"No results text","default":"مفيش نتائج مطابقة."},
+{"type":"text","id":"previous_label","label":"Previous page label","default":"السابق"},
+{"type":"text","id":"next_label","label":"Next page label","default":"التالي"},
 {"type":"range","id":"results_per_page","label":"Results per page","min":8,"max":48,"step":4,"default":16},
 {"type":"range","id":"content_width","label":"Content width","min":900,"max":1500,"step":50,"default":1300,"unit":"px"}
 ]

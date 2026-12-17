@@ -1,0 +1,9 @@
+/* Arabic: Cairo font for Arabic letters, Latin text keeps the theme's fonts */
+@font-face{font-family:Roboto;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(https://fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+html[dir=rtl]{--typeHeaderFallback:'Cairo',sans-serif;--typeBaseFallback:'Cairo',sans-serif;--element-text-font-family-fallback--body:'Cairo',sans-serif;--element-text-font-family-fallback--heading:'Cairo',sans-serif;}
+html[dir=rtl] body{direction:rtl;}
+/* Arabic letters must join, so no letter spacing */
+html[dir=rtl] body,html[dir=rtl] body *{letter-spacing:0 !important;}
+html[dir=rtl] [data-aos=overflow__animation]{transform:none;transition:none;}
+html[dir=rtl] .aos-animate[data-aos=overflow__animation],html[dir=rtl] [data-disable-animations=true] [data-aos=overflow__animation]{transform:none;}

@@ -24,15 +24,15 @@
 <div class="grid__item medium-up--one-half">
 <div class="product-single__meta">
 <div class="product-block product-block--header">
-<nav class="breadcrumb" aria-label="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- if collection -%} <a href="{{ collection.url }}">{{ collection.title | escape }}</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- endif -%}</nav>
+<nav class="breadcrumb" aria-label="مسار التنقل"><a href="{{ routes.root_url }}">الرئيسية</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- if collection -%} <a href="{{ collection.url }}">{{ collection.title | escape }}</a> <span class="breadcrumb__divider" aria-hidden="true">/</span>{%- endif -%}</nav>
 <h1 class="h2 product-single__title">{{ product.title | escape }}</h1>
 </div>
 <div class="product-block product-block--price">
 {%- if current_variant.compare_at_price > current_variant.price -%}
-<span class="visually-hidden">Regular price</span><span class="product__price product__price--compare">{{ current_variant.compare_at_price | money }}</span>
-<span class="visually-hidden">Sale price</span><span class="product__price on-sale">{{ current_variant.price | money }}</span>
+<span class="visually-hidden">السعر الأصلي</span><span class="product__price product__price--compare">{{ current_variant.compare_at_price | money }}</span>
+<span class="visually-hidden">سعر الخصم</span><span class="product__price on-sale">{{ current_variant.price | money }}</span>
 {%- assign saving = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
-<span class="product__price-savings">Save {{ saving }}%</span>
+<span class="product__price-savings">وفّري {{ saving }}%</span>
 {%- else -%}
 <span class="product__price">{{ current_variant.price | money }}</span>
 {%- endif -%}
@@ -57,7 +57,7 @@
   endif
   assign gold_w = mf.gold_weight.value
   if gold_w == blank and current_variant.weight > 0
-    assign gold_w = current_variant.weight | divided_by: 1.0 | append: ' g'
+    assign gold_w = current_variant.weight | divided_by: 1.0 | append: ' جم'
   endif
   assign karat = mf.karat.value | default: section.settings.default_karat
   assign stone = mf.stone.value
@@ -65,14 +65,14 @@
 -%}
 <div class="product-block">
 <div class="es-specs">
-<h4>Specifications</h4>
+<h4>المواصفات</h4>
 <table><tbody>
-{%- if metal != blank -%}<tr><td>Metal colour</td><td>{{ metal | escape }}</td></tr>{%- endif -%}
-{%- if karat != blank -%}<tr><td>Karat</td><td>{{ karat | escape }}</td></tr>{%- endif -%}
-{%- if gold_w != blank -%}<tr><td>Gold weight</td><td>{{ gold_w | escape }}</td></tr>{%- endif -%}
-{%- if stone != blank -%}<tr><td>Stone</td><td>{{ stone | escape }}</td></tr>{%- endif -%}
-{%- if diamond_w != blank -%}<tr><td>Diamond weight</td><td>{{ diamond_w | escape }}</td></tr>{%- endif -%}
-{%- if current_variant.sku != blank -%}<tr><td>Style number</td><td>{{ current_variant.sku | escape }}</td></tr>{%- endif -%}
+{%- if metal != blank -%}<tr><td>لون المعدن</td><td>{{ metal | escape }}</td></tr>{%- endif -%}
+{%- if karat != blank -%}<tr><td>العيار</td><td>{{ karat | escape }}</td></tr>{%- endif -%}
+{%- if gold_w != blank -%}<tr><td>وزن الذهب</td><td>{{ gold_w | escape }}</td></tr>{%- endif -%}
+{%- if stone != blank -%}<tr><td>الأحجار</td><td>{{ stone | escape }}</td></tr>{%- endif -%}
+{%- if diamond_w != blank -%}<tr><td>وزن الألماس</td><td>{{ diamond_w | escape }}</td></tr>{%- endif -%}
+{%- if current_variant.sku != blank -%}<tr><td>رقم الموديل</td><td>{{ current_variant.sku | escape }}</td></tr>{%- endif -%}
 </tbody></table>
 </div>
 </div>
@@ -80,7 +80,7 @@
 {%- if product.has_only_default_variant -%}
 {%- if metal != blank -%}
 <div class="product-block es-options">
-<span class="variant__label">Color</span>
+<span class="variant__label">اللون</span>
 <div class="es-swatches"><span class="es-swatch is-active">{{ metal | split: ' ' | first | escape }}</span></div>
 </div>
 {%- endif -%}
@@ -99,20 +99,20 @@
 <input type="hidden" name="return_to" value="" class="es-return-to">
 <div class="product-block">
 <div class="product__quantity">
-<label class="variant__label" for="es-qty">Quantity</label>
-<div class="es-qty"><button type="button" class="es-qty__btn" data-es-qty="-1" aria-label="-">&minus;</button><input id="es-qty" type="number" name="quantity" value="1" min="1" class="es-qty__num"><button type="button" class="es-qty__btn" data-es-qty="1" aria-label="+">+</button></div>
+<label class="variant__label" for="es-qty">الكمية</label>
+<div class="es-qty"><button type="button" class="es-qty__btn" data-es-qty="-1" aria-label="تقليل الكمية">&minus;</button><input id="es-qty" type="number" name="quantity" value="1" min="1" class="es-qty__num"><button type="button" class="es-qty__btn" data-es-qty="1" aria-label="زيادة الكمية">+</button></div>
 </div>
 </div>
 <div class="product-block">
-<button type="submit" name="add" class="btn btn--secondary btn--full es-add-to-cart"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
-{%- if current_variant.available -%}<button type="submit" name="add" class="es-buy-it-now" data-es-buy-now>Buy it now</button>{%- endif -%}
+<button type="submit" name="add" class="btn btn--secondary btn--full es-add-to-cart"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}أضيفي للسلة{% else %}نفدت الكمية{% endif %}</button>
+{%- if current_variant.available -%}<button type="submit" name="add" class="es-buy-it-now" data-es-buy-now>اشتري الآن</button>{%- endif -%}
 </div>
 {%- endform -%}
 {%- if current_variant.available -%}
 {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity <= section.settings.low_stock and current_variant.inventory_quantity > 0 -%}
-<div class="es-stock es-stock--low"><span class="es-stock__dot"></span>Low stock - {{ current_variant.inventory_quantity }} {% if current_variant.inventory_quantity == 1 %}item{% else %}items{% endif %} left</div>
+<div class="es-stock es-stock--low"><span class="es-stock__dot"></span>كمية محدودة - باقي {{ current_variant.inventory_quantity }} {% if current_variant.inventory_quantity == 1 %}قطعة{% else %}قطع{% endif %}</div>
 {%- else -%}
-<div class="es-stock es-stock--in"><span class="es-stock__dot"></span>In stock, ready to ship</div>
+<div class="es-stock es-stock--in"><span class="es-stock__dot"></span>متوفر وجاهز للشحن</div>
 {%- endif -%}
 {%- endif -%}
 {%- if section.settings.point_1 != blank or section.settings.point_2 != blank or section.settings.point_3 != blank -%}
@@ -131,9 +131,9 @@
 <div class="product-block"><div class="rte es-description">{{ product.description }}</div></div>
 {%- endif -%}
 <div class="product-block es-accordions">
-{%- if section.settings.shipping_text != blank -%}<details class="es-acc"><summary>Shipping &amp; delivery</summary><div class="rte">{{ section.settings.shipping_text }}</div></details>{%- endif -%}
-{%- if section.settings.care_text != blank -%}<details class="es-acc"><summary>Jewellery care</summary><div class="rte">{{ section.settings.care_text }}</div></details>{%- endif -%}
-{%- if section.settings.whatsapp != blank -%}<a class="es-whatsapp" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' }}?text={{ 'Hello, I am interested in: ' | append: product.title | append: ' ' | append: shop.url | append: product.url | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Ask about this piece on WhatsApp</a>{%- endif -%}
+{%- if section.settings.shipping_text != blank -%}<details class="es-acc"><summary>الشحن والتوصيل</summary><div class="rte">{{ section.settings.shipping_text }}</div></details>{%- endif -%}
+{%- if section.settings.care_text != blank -%}<details class="es-acc"><summary>العناية بالمجوهرات</summary><div class="rte">{{ section.settings.care_text }}</div></details>{%- endif -%}
+{%- if section.settings.whatsapp != blank -%}<a class="es-whatsapp" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' }}?text={{ 'مرحبًا، أنا مهتمة بـ: ' | append: product.title | append: ' ' | append: shop.url | append: product.url | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>اسألي عن القطعة دي على واتساب</a>{%- endif -%}
 </div>
 </div>
 </div>
@@ -244,21 +244,21 @@ if (v) { var u = new URL(window.location.href); u.searchParams.set('variant', v.
 </script>
 {% schema %}
 {"name": "Product page", "settings": [
-{"type": "richtext", "id": "policy_text", "label": "Text under price", "default": "<p>Shipping calculated at checkout.</p>"},
+{"type": "richtext", "id": "policy_text", "label": "Text under price", "default": "<p>الشحن بيتحسب عند إتمام الطلب.</p>"},
 {"type": "checkbox", "id": "show_valu", "label": "Show valU installments", "default": true},
-{"type": "text", "id": "valu_text", "label": "Installments text", "default": "Pay in easy monthly installments"},
-{"type": "text", "id": "default_metal", "label": "Default metal colour", "default": "Yellow Gold"},
-{"type": "text", "id": "default_karat", "label": "Default karat", "default": "18K"},
+{"type": "text", "id": "valu_text", "label": "Installments text", "default": "قسّط بسهولة على أقساط شهرية"},
+{"type": "text", "id": "default_metal", "label": "Default metal colour", "default": "ذهب أصفر"},
+{"type": "text", "id": "default_karat", "label": "Default karat", "default": "عيار 18"},
 {"type": "range", "id": "low_stock", "label": "Low stock threshold", "min": 1, "max": 10, "step": 1, "default": 3},
-{"type": "text", "id": "point_1", "label": "Point 1", "default": "Egyptian hallmarked 18K gold"},
-{"type": "text", "id": "point_2", "label": "Point 2", "default": "Delivery in Cairo & Giza take 1-3 days"},
-{"type": "text", "id": "point_3", "label": "Point 3", "default": "Delivery in Alex take 3-5 days"},
-{"type": "text", "id": "note_title", "label": "Note title", "default": "Kindly Note"},
-{"type": "richtext", "id": "note", "label": "Note text", "default": "<p>• Inspection upon delivery is not available.<br>• Exchanges and returns are accepted at our branch only.</p>"},
-{"type": "richtext", "id": "shipping_text", "label": "Shipping & delivery text", "default": "<p>Delivery in Cairo & Giza takes 1-3 days and Alexandria 3-5 days. Shipping cost is calculated at checkout.</p>"},
-{"type": "richtext", "id": "care_text", "label": "Jewellery care text", "default": "<p>Keep your pieces away from perfume, water and chemicals. Store each piece separately in its box and wipe gently with a soft dry cloth.</p>"},
+{"type": "text", "id": "point_1", "label": "Point 1", "default": "ذهب عيار 18 مدموغ مصري"},
+{"type": "text", "id": "point_2", "label": "Point 2", "default": "التوصيل في القاهرة والجيزة خلال 1-3 أيام"},
+{"type": "text", "id": "point_3", "label": "Point 3", "default": "التوصيل في الإسكندرية خلال 3-5 أيام"},
+{"type": "text", "id": "note_title", "label": "Note title", "default": "برجاء الملاحظة"},
+{"type": "richtext", "id": "note", "label": "Note text", "default": "<p>• المعاينة عند الاستلام غير متاحة.<br>• الاستبدال والاسترجاع في فرعنا فقط.</p>"},
+{"type": "richtext", "id": "shipping_text", "label": "Shipping & delivery text", "default": "<p>التوصيل في القاهرة والجيزة خلال 1-3 أيام والإسكندرية خلال 3-5 أيام. تكلفة الشحن بتتحسب عند إتمام الطلب.</p>"},
+{"type": "richtext", "id": "care_text", "label": "Jewellery care text", "default": "<p>خلّي قطعك بعيد عن البرفان والمية والكيماويات. احفظ كل قطعة لوحدها في علبتها وامسحها بهدوء بقماشة ناعمة ونضيفة.</p>"},
 {"type": "text", "id": "whatsapp", "label": "WhatsApp number (e.g. 201000000000)"},
-{"type": "text", "id": "related_title", "label": "Related products heading", "default": "You may also like"},
+{"type": "text", "id": "related_title", "label": "Related products heading", "default": "ممكن يعجبك كمان"},
 {"type": "text", "id": "related_handle", "label": "Fallback related collection handle", "default": "all"}
 ]}
 {% endschema %}

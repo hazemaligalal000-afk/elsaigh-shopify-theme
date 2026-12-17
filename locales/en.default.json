@@ -182,6 +182,7 @@
     "popup_offer": "10% off your first order",
     "popup_copy": "Copy code",
     "popup_copied": "Copied and applied ✓",
-    "popup_code_hint": "The code is applied for you at checkout, or paste it in the discount code box."
+    "popup_code_hint": "The code is applied for you at checkout, or paste it in the discount code box.",
+    "pieces_count": "{{ count }} pieces"
   }
 }

@@ -158,6 +158,11 @@
     "popup_copy": "انسخي الكود",
     "popup_copied": "اتنسخ واتطبّق ✓",
     "popup_code_hint": "الكود بيتطبّق لوحده عند الدفع، أو الصقيه في خانة كود الخصم.",
-    "pieces_count": "{{ count }} قطعة"
+    "pieces_count": "{{ count }} قطعة",
+    "popup_gift": "هدية ترحيب",
+    "popup_percent": "10%",
+    "popup_percent_label": "خصم على أول طلب ليكي",
+    "popup_shop": "تسوّقي الآن",
+    "popup_skip": "لا شكرًا"
   }
 }

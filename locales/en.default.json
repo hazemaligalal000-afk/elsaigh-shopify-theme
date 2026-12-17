@@ -183,6 +183,11 @@
     "popup_copy": "Copy code",
     "popup_copied": "Copied and applied ✓",
     "popup_code_hint": "The code is applied for you at checkout, or paste it in the discount code box.",
-    "pieces_count": "{{ count }} pieces"
+    "pieces_count": "{{ count }} pieces",
+    "popup_gift": "A welcome gift",
+    "popup_percent": "10%",
+    "popup_percent_label": "off your first order",
+    "popup_shop": "Shop now",
+    "popup_skip": "No, thanks"
   }
 }

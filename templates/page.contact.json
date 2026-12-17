@@ -11,7 +11,14 @@
   "sections": {
     "main": {
       "type": "contact-form",
-      "settings": {}
+      "settings": {
+        "name_label": "الاسم",
+        "email_label": "البريد الإلكتروني",
+        "phone_label": "رقم الموبايل",
+        "message_label": "رسالتك",
+        "button_label": "إرسال الرسالة",
+        "success_message": "شكرًا لك، رسالتك وصلت."
+      }
     }
   },
   "order": [

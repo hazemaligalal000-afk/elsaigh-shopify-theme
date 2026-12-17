@@ -11,7 +11,15 @@
   "sections": {
     "main": {
       "type": "main-search",
-      "settings": {}
+      "settings": {
+        "heading": "بحث",
+        "search_label": "ابحث عن منتج",
+        "search_button": "بحث",
+        "results_label": "نتيجة",
+        "no_results": "مفيش نتائج مطابقة.",
+        "previous_label": "السابق",
+        "next_label": "التالي"
+      }
     }
   },
   "order": [

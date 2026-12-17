@@ -11,7 +11,10 @@
   "sections": {
     "main": {
       "type": "main-collections-list",
-      "settings": {}
+      "settings": {
+        "heading": "المجموعات",
+        "products_label": "منتج"
+      }
     }
   },
   "order": [

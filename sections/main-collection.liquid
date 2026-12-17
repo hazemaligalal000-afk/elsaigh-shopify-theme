@@ -1,14 +1,14 @@
 {%- paginate collection.products by 24 -%}
 <div class="es-collection page-width">
 <header class="es-collection__header">
-<nav class="breadcrumb" aria-label="مسار التنقل"><a href="{{ routes.root_url }}">الرئيسية</a> <span aria-hidden="true">/</span> <a href="{{ routes.collections_url }}">المجموعات</a> <span aria-hidden="true">/</span></nav>
+<nav class="breadcrumb" aria-label="{{ 'es.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'es.home' | t }}</a> <span aria-hidden="true">/</span> <a href="{{ routes.collections_url }}">{{ 'es.collections' | t }}</a> <span aria-hidden="true">/</span></nav>
 <h1 class="section-header__title es-collection__title">{{ collection.title | escape }}</h1>
 {%- if collection.description != blank -%}<div class="rte es-collection__desc">{{ collection.description }}</div>{%- endif -%}
 </header>
 <div class="es-collection__toolbar">
 <span class="es-collection__spacer"></span>
-<span class="es-collection__count">{{ collection.products_count }} منتج</span>
-<label class="visually-hidden" for="es-sort">ترتيب</label>
+<span class="es-collection__count">{{ collection.products_count }} {{ 'es.products_count' | t }}</span>
+<label class="visually-hidden" for="es-sort">{{ 'es.sort' | t }}</label>
 <select id="es-sort" class="es-collection__sort">
 {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
 {%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
@@ -17,7 +17,7 @@
 <div class="grid grid--uniform es-collection__grid">
 {%- for product in collection.products -%}
 <div class="grid__item grid-product small--one-half medium-up--one-quarter">
-<div class="grid-product__content">{%- if product.compare_at_price > product.price -%}<div class="grid-product__tag grid-product__tag--sale">خصم</div>{%- endif -%}<div class="grid__item-image-wrapper">
+<div class="grid-product__content">{%- if product.compare_at_price > product.price -%}<div class="grid-product__tag grid-product__tag--sale">{{ 'es.sale' | t }}</div>{%- endif -%}<div class="grid__item-image-wrapper">
 <div class="grid-product__image-mask"><div class="grid__image-ratio grid__image-ratio--portrait">
 {%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 900 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.title }}{%- endif -%}
 </div>{%- if product.images.size > 1 -%}<div class="grid-product__secondary-image small--hide">{{ product.images[1] | image_url: width: 900 | image_tag: class: 'image-style-- image-element', loading: 'lazy', sizes: '(min-width: 769px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.title }}</div>{%- endif -%}</div>
@@ -31,11 +31,11 @@
 </div>
 </div>
 {%- else -%}
-<p class="es-collection__empty">لا توجد منتجات.</p>
+<p class="es-collection__empty">{{ 'es.no_products' | t }}</p>
 {%- endfor -%}
 </div>
 {%- if paginate.pages > 1 -%}
-<nav class="es-pagination" aria-label="الصفحات">
+<nav class="es-pagination" aria-label="{{ 'es.pages' | t }}">
 {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&rarr;</a>{%- endif -%}
 {%- for part in paginate.parts -%}{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span{% if part.title == paginate.current_page %} class="is-current"{% endif %}>{{ part.title }}</span>{%- endif -%}{%- endfor -%}
 {%- if paginate.next -%}<a href="{{ paginate.next.url }}">&larr;</a>{%- endif -%}

@@ -4,7 +4,7 @@
 {{ section.settings.logo | image_url: width: 150 | image_tag: class: 'valu-logo', width: 75, height: 75, alt: 'valU' }}
 {%- else -%}
 <img class="valu-logo" src="{{ 'valuegypt_logo.jpg' | asset_url }}" alt="valU" width="75" height="75" loading="lazy">
-{%- endif -%}<img class="es-pay-logo" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image_d369b93f-2569-4b70-a42f-7bb1d5ffa745.png?width=240" alt="تقسيط بنك CIB" width="96" height="52" loading="lazy"><img class="es-pay-logo es-pay-logo--nbe" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image.jpg?width=300" alt="تقسيط البنك الأهلي المصري" width="96" height="52" loading="lazy"><img class="es-pay-logo es-pay-logo--tru" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image_78f9d695-2197-4c85-ac49-16d6de5410ff.png?width=240" alt="تقسيط TRU" width="96" height="52" loading="lazy">
+{%- endif -%}<img class="es-pay-logo" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image_d369b93f-2569-4b70-a42f-7bb1d5ffa745.png?width=240" alt="{{ 'es.cib_installments' | t }}" width="96" height="52" loading="lazy"><img class="es-pay-logo es-pay-logo--nbe" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image.jpg?width=300" alt="{{ 'es.nbe_installments' | t }}" width="96" height="52" loading="lazy"><img class="es-pay-logo es-pay-logo--tru" src="//q2hvaz-3c.myshopify.com/cdn/shop/files/image_78f9d695-2197-4c85-ac49-16d6de5410ff.png?width=240" alt="{{ 'es.tru_installments' | t }}" width="96" height="52" loading="lazy">
 </div>
 <style>
 .es-valu-band.valu-installments { width: 100%; text-align: center; padding: 18px 0 22px !important; border: 0 !important; background: transparent !important; }

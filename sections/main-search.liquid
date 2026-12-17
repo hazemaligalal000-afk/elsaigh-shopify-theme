@@ -21,7 +21,7 @@
 {% endfor %}
 </div>
 {% if paginate.pages > 1 %}
-<nav class="el-search__pagination" aria-label="الصفحات">
+<nav class="el-search__pagination" aria-label="{{ 'es.pages' | t }}">
 {% if paginate.previous %}<a href="{{ paginate.previous.url }}">{{ section.settings.previous_label | escape }}</a>{% endif %}
 <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
 {% if paginate.next %}<a href="{{ paginate.next.url }}">{{ section.settings.next_label | escape }}</a>{% endif %}

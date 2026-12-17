@@ -11,7 +11,17 @@
   "sections": {
     "main": {
       "type": "main-cart",
-      "settings": {}
+      "settings": {
+        "heading": "سلة التسوق",
+        "empty_message": "سلة التسوق فارغة.",
+        "continue_label": "كمّل التسوق",
+        "quantity_label": "الكمية",
+        "remove_label": "حذف",
+        "subtotal_label": "المجموع الفرعي",
+        "shipping_note": "الشحن والضرائب بتتحسب عند إتمام الطلب.",
+        "update_label": "تحديث السلة",
+        "checkout_label": "إتمام الطلب"
+      }
     }
   },
   "order": [

@@ -216,6 +216,6 @@
     "pay_vodafone": "Pay with Vodafone Cash",
     "copy_vodafone": "Copy Vodafone Cash number",
     "copied": "Number copied",
-    "fastpay_hint": "On iPhone, dial *9*7# yourself. After the transfer, send us the receipt on WhatsApp."
+    "fastpay_hint_html": "On iPhone, dial <span dir=\"ltr\">*9*7#</span> yourself. After the transfer, send us the receipt on WhatsApp."
   }
 }

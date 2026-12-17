@@ -37,7 +37,7 @@
 {%- assign es_vf = section.settings.vodafone_number | default: '01069502261' -%}
 <a class="el-cart__paybtn el-cart__paybtn--dial" href="tel:*9*7%23">{{ 'es.pay_vodafone' | t }} <span dir="ltr">(*9*7#)</span></a>
 <button type="button" class="el-cart__paybtn el-cart__paybtn--copy" data-es-copy="{{ es_vf }}" data-es-done="{{ 'es.copied' | t }}">{{ 'es.copy_vodafone' | t }} <span dir="ltr">{{ es_vf }}</span></button>
-<p class="el-cart__fastpay-hint">{{ 'es.fastpay_hint' | t }}</p>
+<p class="el-cart__fastpay-hint">{{ 'es.fastpay_hint_html' | t }}</p>
 </div>
 <script>document.querySelectorAll('[data-es-copy]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-es-copy');var done=function(){var o=b.innerHTML;b.textContent=b.getAttribute('data-es-done');setTimeout(function(){b.innerHTML=o},2000)};if(navigator.clipboard){navigator.clipboard.writeText(n).then(done,function(){window.prompt('',n)})}else{window.prompt('',n)}})});</script>
 </div>

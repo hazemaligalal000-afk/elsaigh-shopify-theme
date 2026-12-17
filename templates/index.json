@@ -18,11 +18,12 @@
       "custom_css": [],
       "settings": {
         "title": "تسوّقي حسب الفئة",
-        "handles": "diamond-collection,gift-collection,wedding-rings,rings,necklaces,bracelets-bangles,sets",
+        "handles": "diamond-collection,gift-collection,wedding-rings,rings,necklaces,pendants,bracelets-bangles,sets",
         "labels": "",
         "links": "",
-        "column_class": "medium-up--one-third",
-        "image_index": 0
+        "column_class": "medium-up--one-quarter",
+        "image_index": 0,
+        "left_align_handles": "gift-collection,sets"
       }
     },
     "customize_showcase_3CFjiy": {
@@ -115,7 +116,8 @@
         "labels": "أقل من 10000 جنيه,من 10000 لـ 20000 جنيه,من 20000 لـ 35000 جنيه,35000 جنيه فأكثر",
         "links": "/collections/all?filter.v.price.lte=10000,/collections/all?filter.v.price.gte=10000&filter.v.price.lte=20000,/collections/all?filter.v.price.gte=20000&filter.v.price.lte=35000,/collections/all?filter.v.price.gte=35000",
         "column_class": "medium-up--one-quarter",
-        "image_index": 1
+        "image_index": 1,
+        "left_align_handles": "sets"
       }
     },
     "positioning": {

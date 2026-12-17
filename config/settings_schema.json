@@ -47,5 +47,16 @@
         "default": "#FFFFFF"
       }
     ]
+  },
+  {
+    "name": "El Sayegh payments",
+    "settings": [
+      {
+        "type": "url",
+        "id": "es_instapay_link",
+        "label": "InstaPay payment link",
+        "info": "The Pay with InstaPay button stays hidden until this is filled."
+      }
+    ]
   }
 ]

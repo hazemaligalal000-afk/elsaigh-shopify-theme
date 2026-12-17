@@ -25,6 +25,25 @@
             {{ 'es.popup_line2' | t }}
           </p>
 </div>
+{%- assign es_code = 'es.popup_code' | t | strip -%}
+{%- if es_code != blank -%}
+<style>
+.es-coupon{margin:4px auto 6px;max-width:360px;padding:18px 18px 16px;border:1.5px dashed #c9a24d;border-radius:14px;background:linear-gradient(135deg,#fffaf0,#f7efdc)}
+.es-coupon__offer{margin:0 0 10px;font-size:15px;font-weight:700;color:#151515}
+.es-coupon__row{display:flex;align-items:stretch;gap:8px}
+.es-coupon__code{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:10px;background:#151515;color:#ecd08a;font-family:Georgia,serif;font-size:19px;font-weight:700;letter-spacing:.14em;direction:ltr}
+.es-coupon__btn{-webkit-appearance:none;appearance:none;border:0;cursor:pointer;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#ecd08a,#c9a24d);color:#151515;font-size:14px;font-weight:700;white-space:nowrap}
+.es-coupon__hint{margin:9px 0 0;font-size:12px;color:#6d6250}
+</style>
+<div class="es-coupon">
+<p class="es-coupon__offer">{{ 'es.popup_offer' | t }}</p>
+<div class="es-coupon__row"><span class="es-coupon__code">{{ es_code }}</span><button type="button" class="es-coupon__btn" data-code="{{ es_code | escape }}" data-done="{{ 'es.popup_copied' | t | escape }}">{{ 'es.popup_copy' | t }}</button></div>
+<p class="es-coupon__hint">{{ 'es.popup_code_hint' | t }}</p>
+</div>
+<script>
+(function(){var b=document.querySelector('.es-coupon__btn');if(!b)return;b.addEventListener('click',function(){var c=b.getAttribute('data-code');try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}fetch('/discount/'+encodeURIComponent(c),{credentials:'same-origin'}).catch(function(){});b.textContent=b.getAttribute('data-done')})})();
+</script>
+{%- endif -%}
 <!-- Thank You -->
 <p class="jawhara-popup-thankyou">
 </p>

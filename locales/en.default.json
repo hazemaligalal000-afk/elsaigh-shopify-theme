@@ -173,6 +173,15 @@
     "js_max_qty": "You can only add [quantity] of [title] to your cart.",
     "whatsapp_msg": "Hi, I am interested in: ",
     "gram": "g",
-    "language": "Language"
+    "language": "Language",
+    "brands": "Brands",
+    "more": "More",
+    "design_your_piece": "Design your piece",
+    "design_your_piece_sub": "Your name or design in gold or diamonds, crafted for you",
+    "popup_code": "SAYEGH10",
+    "popup_offer": "10% off your first order",
+    "popup_copy": "Copy code",
+    "popup_copied": "Copied and applied ✓",
+    "popup_code_hint": "The code is applied for you at checkout, or paste it in the discount code box."
   }
 }

@@ -148,6 +148,15 @@
     "js_max_qty": "يمكنك إضافة [quantity] فقط من [title] إلى السلة.",
     "whatsapp_msg": "مرحبًا، أنا مهتمة بـ: ",
     "gram": "جم",
-    "language": "اللغة"
+    "language": "اللغة",
+    "brands": "الماركات",
+    "more": "المزيد",
+    "design_your_piece": "صمّم قطعتك",
+    "design_your_piece_sub": "اسمك أو تصميمك بالذهب أو الألماس، وإحنا ننفّذه لك",
+    "popup_code": "SAYEGH10",
+    "popup_offer": "خصم 10% على أول طلب ليكي",
+    "popup_copy": "انسخي الكود",
+    "popup_copied": "اتنسخ واتطبّق ✓",
+    "popup_code_hint": "الكود بيتطبّق لوحده عند الدفع، أو الصقيه في خانة كود الخصم."
   }
 }

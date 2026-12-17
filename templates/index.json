@@ -97,7 +97,8 @@
         "links": "",
         "column_class": "medium-up--one-quarter",
         "image_index": 0
-      }
+      },
+      "disabled": true
     },
     "diamond_feature": {
       "type": "diamond-feature",

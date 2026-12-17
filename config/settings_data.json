@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
+    "es_instapay_link": "https://ipn.eg/S/mahmoudmelsayegh99/instapay/2GaIjU",
     "color_primary": "#4A154B",
     "color_btn_primary": "#4A154B",
     "color_announcement": "#000000",
     "color_announcement_text": "#FFFFFF",
     "color_footer": "#000000",
-    "color_footer_text": "#FFFFFF",
-    "sections": {}
+    "color_footer_text": "#FFFFFF"
   }
 }

@@ -209,6 +209,13 @@
     "making_charge": "Making charge",
     "follow_instagram": "Follow us on Instagram",
     "prev_slide": "Previous slide",
-    "next_slide": "Next slide"
+    "next_slide": "Next slide",
+    "fastpay_title": "Pay from your phone",
+    "fastpay_note": "Place your order first and pick the same payment method, then send the order total + 1% transfer fee.",
+    "pay_instapay": "Pay with InstaPay",
+    "pay_vodafone": "Pay with Vodafone Cash",
+    "copy_vodafone": "Copy Vodafone Cash number",
+    "copied": "Number copied",
+    "fastpay_hint": "On iPhone, dial *9*7# yourself. After the transfer, send us the receipt on WhatsApp."
   }
 }

@@ -28,6 +28,18 @@
 <p>{{ section.settings.shipping_note | escape }}</p>
 <button type="submit" name="update" class="es-btn-outline">{{ section.settings.update_label | escape }}</button>
 <button type="submit" name="checkout" class="es-btn-black">{{ section.settings.checkout_label | escape }}</button>
+<div class="el-cart__fastpay">
+<p class="el-cart__fastpay-title">{{ 'es.fastpay_title' | t }}</p>
+<p class="el-cart__fastpay-note">{{ 'es.fastpay_note' | t }}</p>
+{%- if section.settings.instapay_link != blank -%}
+<a class="el-cart__paybtn" href="{{ section.settings.instapay_link }}" target="_blank" rel="noopener">{{ 'es.pay_instapay' | t }}</a>
+{%- endif -%}
+{%- assign es_vf = section.settings.vodafone_number | default: '01069502261' -%}
+<a class="el-cart__paybtn el-cart__paybtn--dial" href="tel:*9*7%23">{{ 'es.pay_vodafone' | t }} <span dir="ltr">(*9*7#)</span></a>
+<button type="button" class="el-cart__paybtn el-cart__paybtn--copy" data-es-copy="{{ es_vf }}" data-es-done="{{ 'es.copied' | t }}">{{ 'es.copy_vodafone' | t }} <span dir="ltr">{{ es_vf }}</span></button>
+<p class="el-cart__fastpay-hint">{{ 'es.fastpay_hint' | t }}</p>
+</div>
+<script>document.querySelectorAll('[data-es-copy]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-es-copy');var done=function(){var o=b.innerHTML;b.textContent=b.getAttribute('data-es-done');setTimeout(function(){b.innerHTML=o},2000)};if(navigator.clipboard){navigator.clipboard.writeText(n).then(done,function(){window.prompt('',n)})}else{window.prompt('',n)}})});</script>
 </div>
 {% endform %}
 {% endif %}
@@ -47,6 +59,12 @@
 .el-cart__continue.es-btn-black { width: auto; }
 .el-cart__item-info a { color: inherit; text-decoration: none; font-weight: 600; }
 @media(max-width:600px) { .el-cart__item { grid-template-columns: 80px 1fr; } .el-cart__item > strong { grid-column: 2; } .el-cart__image { height: 100px; } }
+.el-cart__fastpay { margin-top: 10px; padding: 18px; border: 1px solid #ecd08a; background: #fffaf0; border-radius: 12px; display: grid; gap: 10px; text-align: center; }
+.el-cart__fastpay-title { margin: 0; font-weight: 700; font-size: 16px; }
+.el-cart__fastpay-note, .el-cart__fastpay-hint { margin: 0; font-size: 13px; color: #6b5d3f; line-height: 1.6; }
+.el-cart .el-cart__paybtn { display: block; width: 100%; padding: 12px 16px; border-radius: 30px; background: #000; color: #ecd08a; border: 1px solid #000; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit; }
+.el-cart .el-cart__paybtn--copy { background: #fff; color: #000; border-color: #ecd08a; }
+@media(min-width:750px) { .el-cart .el-cart__paybtn--dial { display: none; } }
 </style>
 {% schema %}
 {
@@ -61,6 +79,8 @@
 {"type":"text","id":"shipping_note","label":"Shipping note","default":"الشحن والضرائب بتتحسب عند إتمام الطلب."},
 {"type":"text","id":"update_label","label":"Update button","default":"تحديث السلة"},
 {"type":"text","id":"checkout_label","label":"Checkout button","default":"إتمام الطلب"},
+{"type":"url","id":"instapay_link","label":"InstaPay payment link (button hidden while empty)"},
+{"type":"text","id":"vodafone_number","label":"Vodafone Cash number","default":"01069502261"},
 {"type":"range","id":"content_width","label":"Content width","min":700,"max":1300,"step":50,"default":1100,"unit":"px"}
 ]
 }

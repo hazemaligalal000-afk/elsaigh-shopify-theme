@@ -130,6 +130,22 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {}
+    },
+    "piece_of_week": {
+      "type": "piece-of-week",
+      "settings": {
+        "product": "elsayegh-4372",
+        "eyebrow": "الصايغ · اختيار الأسبوع",
+        "heading": "قطعة الأسبوع",
+        "line_1": "مرصّعة بأحجار ألماظ، من مجوهرات الصايغ.",
+        "line_2": "قطعة راقية تلبسيها وتحبيها كل يوم.",
+        "button": "اكتشفي القطعة",
+        "eyebrow_en": "El Sayegh · Weekly pick",
+        "heading_en": "Piece of the week",
+        "line_1_en": "Set with diamond stones, by El Sayegh Jewellery.",
+        "line_2_en": "A refined piece made to be worn and loved every day.",
+        "button_en": "Discover the piece"
+      }
     }
   },
   "order": [
@@ -138,6 +154,7 @@
     "customize_showcase_3CFjiy",
     "featured_collection",
     "new_arrivals",
+    "piece_of_week",
     "story_tiles",
     "diamond_feature",
     "featured_collections_grid",

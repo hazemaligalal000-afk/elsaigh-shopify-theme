@@ -1,0 +1,94 @@
+{%- assign is_en = false -%}
+{%- if request.locale.iso_code == 'en' -%}{%- assign is_en = true -%}{%- endif -%}
+{%- assign p = all_products[section.settings.product] -%}
+{%- if p != blank and p.id -%}
+{%- if is_en -%}
+  {%- assign eyebrow = section.settings.eyebrow_en -%}
+  {%- assign heading = section.settings.heading_en -%}
+  {%- assign line_1 = section.settings.line_1_en -%}
+  {%- assign line_2 = section.settings.line_2_en -%}
+  {%- assign btn = section.settings.button_en -%}
+  {%- assign was_label = 'Was' -%}
+{%- else -%}
+  {%- assign eyebrow = section.settings.eyebrow -%}
+  {%- assign heading = section.settings.heading -%}
+  {%- assign line_1 = section.settings.line_1 -%}
+  {%- assign line_2 = section.settings.line_2 -%}
+  {%- assign btn = section.settings.button -%}
+  {%- assign was_label = 'بدل' -%}
+{%- endif -%}
+{%- assign v = p.selected_or_first_available_variant -%}
+<section class="pow" aria-label="{{ heading | escape }}">
+  <div class="pow__inner">
+    <a class="pow__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+      {%- if p.featured_image -%}
+        {{ p.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 769px) 46vw, 100vw', widths: '400, 600, 800, 1000, 1200', alt: p.featured_image.alt | default: p.title, class: 'pow__img' }}
+      {%- endif -%}
+    </a>
+    <div class="pow__text">
+      {%- if eyebrow != blank -%}<p class="pow__eyebrow">{{ eyebrow }}</p>{%- endif -%}
+      <h2 class="pow__heading">{{ heading }}</h2>
+      <span class="pow__rule" aria-hidden="true"></span>
+      <h3 class="pow__title">{{ p.title }}</h3>
+      {%- if line_1 != blank -%}<p class="pow__line">{{ line_1 }}</p>{%- endif -%}
+      {%- if line_2 != blank -%}<p class="pow__line">{{ line_2 }}</p>{%- endif -%}
+      <p class="pow__price">
+        <span class="pow__now">{{ v.price | money }}</span>
+        {%- if v.compare_at_price > v.price -%}
+          <span class="pow__was">{{ was_label }} <s>{{ v.compare_at_price | money }}</s></span>
+        {%- endif -%}
+      </p>
+      <a class="pow__btn" href="{{ p.url }}">{{ btn }}</a>
+    </div>
+  </div>
+</section>
+<style>
+  #shopify-section-{{ section.id }} .pow{--g1:#f1d68c;--g2:#d4ad5a;padding:72px 20px;background:radial-gradient(70% 90% at 50% 0%,rgba(212,173,90,.16),transparent 70%),#0c0c0c;color:#fff}
+  #shopify-section-{{ section.id }} .pow__inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  #shopify-section-{{ section.id }} .pow__media{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#111}
+  #shopify-section-{{ section.id }} .pow__img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+  #shopify-section-{{ section.id }} .pow__media:hover .pow__img{transform:scale(1.03)}
+  #shopify-section-{{ section.id }} .pow__text{text-align:center;display:flex;flex-direction:column;align-items:center}
+  #shopify-section-{{ section.id }} .pow__eyebrow{margin:0 0 10px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--g1)}
+  #shopify-section-{{ section.id }} .pow__heading{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:600;letter-spacing:.04em;line-height:1.15;color:#fff}
+  #shopify-section-{{ section.id }} .pow__rule{display:block;width:64px;height:2px;margin:18px auto 22px;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+  #shopify-section-{{ section.id }} .pow__title{margin:0 0 14px;font-size:clamp(20px,2vw,26px);font-weight:500;color:var(--g1)}
+  #shopify-section-{{ section.id }} .pow__line{margin:0 0 6px;max-width:440px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.82)}
+  #shopify-section-{{ section.id }} .pow__price{margin:18px 0 26px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:12px}
+  #shopify-section-{{ section.id }} .pow__now{font-size:24px;font-weight:600;color:#fff}
+  #shopify-section-{{ section.id }} .pow__was{font-size:15px;color:rgba(255,255,255,.6)}
+  #shopify-section-{{ section.id }} .pow__btn{display:inline-flex;align-items:center;justify-content:center;min-width:220px;min-height:52px;padding:0 32px;border:1.5px solid var(--g2);border-radius:999px;background:linear-gradient(135deg,#f1d68c,#d4ad5a 55%,#a87b2c);color:#0c0c0c;font-size:16px;font-weight:600;letter-spacing:.05em;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+  #shopify-section-{{ section.id }} .pow__btn:hover,#shopify-section-{{ section.id }} .pow__btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,173,90,.35)}
+  #shopify-section-{{ section.id }} .pow__btn:focus-visible{outline:2px solid var(--g1);outline-offset:3px}
+  @media (max-width:768px){
+    #shopify-section-{{ section.id }} .pow{padding:48px 16px}
+    #shopify-section-{{ section.id }} .pow__inner{grid-template-columns:1fr;gap:28px}
+    #shopify-section-{{ section.id }} .pow__media{max-width:460px;width:100%;margin:0 auto}
+    #shopify-section-{{ section.id }} .pow__line{font-size:15px}
+    #shopify-section-{{ section.id }} .pow__btn{width:100%;max-width:340px}
+  }
+  @media (prefers-reduced-motion:reduce){#shopify-section-{{ section.id }} .pow *{transition:none!important}}
+</style>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Piece of the week",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "header", "content": "Arabic" },
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "الصايغ · اختيار الأسبوع" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "قطعة الأسبوع" },
+    { "type": "text", "id": "line_1", "label": "Line 1" },
+    { "type": "text", "id": "line_2", "label": "Line 2" },
+    { "type": "text", "id": "button", "label": "Button", "default": "اكتشفي القطعة" },
+    { "type": "header", "content": "English" },
+    { "type": "text", "id": "eyebrow_en", "label": "Small line", "default": "El Sayegh · Weekly pick" },
+    { "type": "text", "id": "heading_en", "label": "Heading", "default": "Piece of the week" },
+    { "type": "text", "id": "line_1_en", "label": "Line 1" },
+    { "type": "text", "id": "line_2_en", "label": "Line 2" },
+    { "type": "text", "id": "button_en", "label": "Button", "default": "Discover the piece" }
+  ],
+  "presets": [{ "name": "Piece of the week" }]
+}
+{% endschema %}

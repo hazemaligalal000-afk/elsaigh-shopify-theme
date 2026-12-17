@@ -23,7 +23,8 @@
         "links": "",
         "column_class": "medium-up--one-quarter",
         "image_index": 0,
-        "left_align_handles": "gift-collection,sets"
+        "left_align_handles": "gift-collection",
+        "position_overrides": "sets:28% center"
       }
     },
     "customize_showcase_3CFjiy": {
@@ -117,7 +118,8 @@
         "links": "/collections/all?filter.v.price.lte=10000,/collections/all?filter.v.price.gte=10000&filter.v.price.lte=20000,/collections/all?filter.v.price.gte=20000&filter.v.price.lte=35000,/collections/all?filter.v.price.gte=35000",
         "column_class": "medium-up--one-quarter",
         "image_index": 1,
-        "left_align_handles": "sets"
+        "left_align_handles": "",
+        "position_overrides": "sets:28% center"
       }
     },
     "positioning": {

@@ -18,12 +18,12 @@
       "custom_css": [],
       "settings": {
         "title": "تسوّقي حسب الفئة",
-        "handles": "diamond-collection,gift-collection,wedding-rings,rings,necklaces,pendants,bracelets-bangles,sets",
+        "handles": "diamond-collection,wedding-rings,rings,necklaces,pendants,bracelets-bangles,sets",
         "labels": "",
         "links": "",
         "column_class": "medium-up--one-quarter",
         "image_index": 0,
-        "left_align_handles": "gift-collection",
+        "left_align_handles": "",
         "position_overrides": "sets:28% center"
       }
     },

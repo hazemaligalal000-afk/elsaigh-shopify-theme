@@ -188,6 +188,20 @@
     "popup_percent": "10%",
     "popup_percent_label": "off your first order",
     "popup_shop": "Shop now",
-    "popup_skip": "No, thanks"
+    "popup_skip": "No, thanks",
+    "pdp_kicker": "El Sayegh Jewellery",
+    "pdp_policy": "Shipping is calculated at checkout.",
+    "pdp_valu": "Pay in easy monthly installments with valU",
+    "pdp_default_metal": "Yellow gold",
+    "pdp_default_karat": "18K",
+    "pdp_point1": "Hallmarked Egyptian 18K gold",
+    "pdp_point2": "Cairo & Giza in 1-3 days",
+    "pdp_point3": "Alexandria in 3-5 days",
+    "pdp_note_title": "Please note",
+    "pdp_note_html": "<p>• Inspection on delivery is not available.<br>• Exchanges and returns at our branch only.</p>",
+    "pdp_description": "Piece details",
+    "pdp_shipping_html": "<p>Delivery in Cairo and Giza takes 1-3 days, and Alexandria 3-5 days. Shipping cost is calculated at checkout.</p>",
+    "pdp_care_html": "<p>Keep your pieces away from perfume, water and chemicals. Store each piece in its own box and wipe it gently with a soft, clean cloth.</p>",
+    "pdp_related": "You may also like"
   }
 }
